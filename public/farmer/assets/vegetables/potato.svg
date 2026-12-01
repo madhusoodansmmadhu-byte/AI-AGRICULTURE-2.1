@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="Potato">
+  <rect width="120" height="100" rx="18" fill="#FEFCE8"/>
+  <ellipse cx="60" cy="84" rx="36" ry="7" fill="#E2E8F0"/>
+  <ellipse cx="48" cy="56" rx="26" ry="19" transform="rotate(-10 48 56)" fill="#CA8A04"/>
+  <ellipse cx="48" cy="55" rx="23" ry="16" transform="rotate(-10 48 55)" fill="#EAB308"/>
+  <ellipse cx="76" cy="64" rx="21" ry="15" transform="rotate(14 76 64)" fill="#A16207"/>
+  <ellipse cx="76" cy="63" rx="18" ry="12" transform="rotate(14 76 63)" fill="#CA8A04"/>
+  <circle cx="38" cy="52" r="2" fill="#854D0E" opacity=".6"/>
+  <circle cx="55" cy="48" r="1.8" fill="#854D0E" opacity=".6"/>
+  <circle cx="46" cy="62" r="1.6" fill="#854D0E" opacity=".5"/>
+  <circle cx="80" cy="61" r="1.8" fill="#713F12" opacity=".6"/>
+</svg>

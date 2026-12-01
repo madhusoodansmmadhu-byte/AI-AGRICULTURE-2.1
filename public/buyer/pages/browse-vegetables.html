@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vegetable Marketplace | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/browse-vegetables.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="browse-vegetables" data-locale-namespace="buyer" data-title-key="buyer.browse.title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="buyer.browse.title">Vegetable Marketplace</h1>
+            <p class="portal-page-subtitle" data-i18n="buyer.browse.subtitle">Discover active farmer produce listings and place bids</p>
+          </div>
+          <a class="button button-outline" href="/buyer/pages/create-requirement.html" data-i18n="buyer.requirements.create_btn">Publish Requirement</a>
+        </div>
+
+        <section class="panel-card" aria-label="Search and Filters">
+          <div class="market-toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#search"></use></svg>
+              <label class="sr-only" for="market-search" data-i18n="buyer.browse.search_label">Search vegetables</label>
+              <input class="field-control" id="market-search" type="search" data-voice-key="buyer.browse.search_voice" placeholder="Search vegetables, location, farmer...">
+            </div>
+            <button class="button button-outline" type="button" id="toggle-filters-btn" aria-expanded="false" aria-controls="market-filters-panel">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#filter"></use></svg>
+              <span data-i18n="buyer.browse.filters_btn">Filters</span>
+            </button>
+          </div>
+
+          <div class="filter-grid" id="market-filters-panel" hidden>
+            <div>
+              <label class="field-label" for="filter-location" data-i18n="buyer.browse.location_label">Location</label>
+              <input class="field-control" id="filter-location" type="text" placeholder="Shivamogga">
+            </div>
+            <div>
+              <label class="field-label" for="filter-quality" data-i18n="buyer.browse.quality_label">Quality Grade</label>
+              <select class="field-control" id="filter-quality">
+                <option value="all" data-i18n="buyer.browse.all_grades">All Grades</option>
+                <option value="Grade A">Grade A</option>
+                <option value="Grade B">Grade B</option>
+                <option value="Grade C">Grade C</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="filter-min-price" data-i18n="buyer.browse.min_price">Min Price (₹/kg)</label>
+              <input class="field-control" id="filter-min-price" type="number" min="0" step="1">
+            </div>
+            <div>
+              <label class="field-label" for="filter-max-price" data-i18n="buyer.browse.max_price">Max Price (₹/kg)</label>
+              <input class="field-control" id="filter-max-price" type="number" min="0" step="1">
+            </div>
+            <div>
+              <label class="field-label" for="filter-min-qty" data-i18n="buyer.browse.min_qty">Min Available (kg)</label>
+              <input class="field-control" id="filter-min-qty" type="number" min="0" step="1">
+            </div>
+            <div>
+              <label class="field-label" for="filter-sort" data-i18n="buyer.browse.sort_label">Sort By</label>
+              <select class="field-control" id="filter-sort">
+                <option value="recent" data-i18n="buyer.browse.sort_recent">Recently Published</option>
+                <option value="price_asc" data-i18n="buyer.browse.sort_price_asc">Price: Low to High</option>
+                <option value="price_desc" data-i18n="buyer.browse.sort_price_desc">Price: High to Low</option>
+                <option value="qty_desc" data-i18n="buyer.browse.sort_qty_desc">Available Quantity</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="segmented-tabs" id="veg-category-tabs" role="group" aria-label="Vegetable Categories"></div>
+        </section>
+
+        <div class="notice notice-error" id="browse-error" role="alert" hidden></div>
+        <div class="listings-grid" id="marketplace-listings"></div>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+</body>
+</html>

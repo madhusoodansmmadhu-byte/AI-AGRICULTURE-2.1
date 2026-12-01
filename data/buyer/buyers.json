@@ -1,0 +1,23 @@
+[
+  {
+    "buyerId": "BUY001",
+    "businessName": "Suresh Traders",
+    "location": "Shivamogga, Karnataka",
+    "type": "Wholesale Mandi Buyer",
+    "demo": true
+  },
+  {
+    "buyerId": "BUY002",
+    "businessName": "Green Mart",
+    "location": "Davanagere, Karnataka",
+    "type": "Retail Produce Chain",
+    "demo": true
+  },
+  {
+    "buyerId": "BUY003",
+    "businessName": "City Foods",
+    "location": "Chitradurga, Karnataka",
+    "type": "Food Processor & Distributor",
+    "demo": true
+  }
+]

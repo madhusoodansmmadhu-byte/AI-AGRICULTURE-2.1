@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="Carrot">
+  <rect width="120" height="100" rx="18" fill="#FFF7ED"/>
+  <ellipse cx="60" cy="85" rx="34" ry="6" fill="#E2E8F0"/>
+  <path d="M84 36c4-10 12-16 17-15-2 7-8 14-16 17m-1-2c8-6 17-7 21-3-6 4-13 6-20 5m-1-2c6-9 10-18 7-22-4 5-8 13-9 21" stroke="#16A34A" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M84 37c-5-5-13-3-18 2L28 74c-4 4-1 10 4 8l46-24c8-4 11-15 6-21Z" fill="#EA580C"/>
+  <path d="M82 39c-4-4-10-2-15 2L32 73c-2 2-1 6 2 5l42-22c6-3 9-12 6-17Z" fill="#F97316"/>
+  <path d="M62 47l5 7M50 56l4 6M39 65l3 4" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+[
+  {
+    "listingId": "LST-MX3ZSWB4-56A043",
+    "farmerId": "F002",
+    "vegetableId": "tomato",
+    "initialQuantityKg": 361,
+    "availableQuantityKg": 361,
+    "soldQuantityKg": 0,
+    "qualityGrade": "Grade A",
+    "minPricePerKg": 69,
+    "maxPricePerKg": 89,
+    "location": "NAVULE, SHIMOGGA, Karnataka",
+    "status": "active",
+    "createdAt": "2026-12-01T01:02:40.528Z",
+    "updatedAt": "2026-12-01T01:02:40.528Z",
+    "demo": true
+  }
+]

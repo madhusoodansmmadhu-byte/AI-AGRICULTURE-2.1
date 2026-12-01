@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Market Price Analysis | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/farmer/css/farmer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/farmer/js/market-prices.js"></script>
+</head>
+<body class="farmer-shell" data-portal="farmer" data-page="market-prices" data-locale-namespace="farmer" data-title-key="farmer.market.title" data-auth-required="farmer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="farmer-layout">
+    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="farmer-main-column">
+      <header class="portal-topbar" id="farmer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="farmer.market.title">Market Price Analysis</h1>
+            <p class="portal-page-subtitle" data-i18n="farmer.market.subtitle">APMC rates and trend estimates</p>
+          </div>
+          <span class="badge badge-demo" data-i18n="farmer.common.demo_label">Demo</span>
+        </div>
+
+        <section class="panel-card">
+          <div class="form-grid-2 form-grid-align-end">
+            <div>
+              <label class="field-label" for="veg-select" data-i18n="farmer.create_listing.selected_veg">Selected Vegetable</label>
+              <select class="field-control" id="veg-select"></select>
+            </div>
+            <div class="veg-meta-row">
+              <img class="veg-thumb-md" id="market-veg-img" src="/farmer/assets/vegetables/tomato.svg" alt="">
+              <div>
+                <div class="supporting"><span data-i18n="farmer.market.market_label">Market</span>: <strong id="market-name">—</strong></div>
+                <div class="supporting"><span data-i18n="farmer.market.data_date">Date</span>: <strong id="market-date">—</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="metric-current">—</div>
+              <div class="stat-label" data-i18n="farmer.market.current_price">Current Price</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-change">—</div>
+              <div class="stat-label" data-i18n="farmer.market.weekly_change">Weekly Change</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-avg7">—</div>
+              <div class="stat-label" data-i18n="farmer.market.seven_day_avg">7-Day Average</div>
+            </div>
+          </div>
+
+          <div class="segmented-tabs" role="group" aria-label="Chart Modes">
+            <button type="button" class="tab-btn" data-mode="trend" aria-pressed="true" data-i18n="farmer.market.mode_trend">Price Trend</button>
+            <button type="button" class="tab-btn" data-mode="weekly" aria-pressed="false" data-i18n="farmer.market.mode_weekly">Weekly</button>
+            <button type="button" class="tab-btn" data-mode="monthly" aria-pressed="false" data-i18n="farmer.market.mode_monthly">Monthly</button>
+            <button type="button" class="tab-btn" data-mode="forecast" aria-pressed="false" data-i18n="farmer.market.mode_forecast">Next Week</button>
+          </div>
+
+          <div class="chart-container" id="chart-container"></div>
+
+          <div class="record-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="farmer.market.min_price">Min Price</span>
+              <span class="meta-val" id="metric-min">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="farmer.market.avg_label">Average</span>
+              <span class="meta-val" id="metric-avg-summary">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="farmer.market.max_price">Max Price</span>
+              <span class="meta-val" id="metric-max">—</span>
+            </div>
+          </div>
+
+          <div class="gross-preview">
+            <div class="panel-header">
+              <strong data-i18n="farmer.market.forecast_title">Next Week Outlook</strong>
+              <span class="badge badge-demo" data-i18n="farmer.common.demo_label">Demo</span>
+            </div>
+            <div class="gross-amount" id="forecast-range">—</div>
+            <div class="supporting" id="forecast-method"></div>
+            <div class="supporting" data-i18n="farmer.market.forecast_disclaimer">Illustrative forecast, not a guaranteed price.</div>
+          </div>
+
+          <div class="supporting">
+            <span data-i18n="farmer.market.source_label">Source</span>: <span id="market-source">—</span>
+          </div>
+
+          <div class="record-actions">
+            <a class="button button-primary" id="continue-listing-btn" href="/farmer/pages/create-listing.html" data-i18n="farmer.market.continue_btn">Continue to Listing</a>
+          </div>
+        </section>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+    </div>
+  </div>
+</body>
+</html>

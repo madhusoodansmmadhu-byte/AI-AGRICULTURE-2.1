@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="Green Chilli">
+  <rect width="120" height="100" rx="18" fill="#F0FDF4"/>
+  <ellipse cx="60" cy="84" rx="34" ry="7" fill="#E2E8F0"/>
+  <path d="M36 30c-3-4-8-5-11-3" stroke="#15803D" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M36 30c9-2 16 7 22 20 6 14 14 24 28 28-18 2-32-8-40-23-7-13-14-18-10-25Z" fill="#16A34A"/>
+  <path d="M64 25c-2-4-7-6-10-4" stroke="#15803D" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M64 25c9-1 15 9 19 22 4 13 10 23 22 28-16 0-28-10-34-25-5-12-11-19-7-25Z" fill="#22C55E"/>
+  <path d="M44 43c3 7 8 15 15 21" stroke="#86EFAC" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M71 39c2 7 5 14 11 20" stroke="#BBF7D0" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

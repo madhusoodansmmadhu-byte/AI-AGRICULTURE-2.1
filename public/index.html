@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Select Your Language | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+</head>
+<body data-portal="common" data-page="language-selection" data-title-key="language.title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main language-main" tabindex="-1">
+        <div class="heading-block">
+          <img class="language-mark" src="/design-system/assets/icons/languages.svg" width="64" height="58" alt="">
+          <h1 data-i18n="language.title">Select Your Language</h1>
+          <p class="page-description" data-i18n="language.description">Choose your preferred language for the app and voice guidance.</p>
+          <p class="native-prompt supporting" data-native-prompt>
+            <span lang="kn">ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</span><span lang="hi">अपनी भाषा चुनें</span>
+          </p>
+        </div>
+        <div class="language-list">
+          <a class="language-choice" data-language="kn" href="/common/pages/portal-selection.html?lang=kn">
+            <span class="language-symbol" lang="kn" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#temple"></use></svg></span>
+            <span class="language-copy">
+              <strong class="language-name" lang="kn">ಕನ್ನಡ</strong>
+              <span class="supporting" data-i18n="language.kn">Kannada</span>
+            </span>
+            <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#next"></use></svg>
+          </a>
+          <a class="language-choice" data-language="en" href="/common/pages/portal-selection.html?lang=en">
+            <span class="language-symbol" lang="en" aria-hidden="true">EN</span>
+            <span class="language-copy">
+              <strong class="language-name" lang="en">English</strong>
+              <span class="supporting" data-i18n="language.en" hidden>English</span>
+            </span>
+            <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#next"></use></svg>
+          </a>
+          <a class="language-choice" data-language="hi" href="/common/pages/portal-selection.html?lang=hi">
+            <span class="language-symbol" lang="hi" aria-hidden="true">हि</span>
+            <span class="language-copy">
+              <strong class="language-name" lang="hi">हिन्दी</strong>
+              <span class="supporting" data-i18n="language.hi">Hindi</span>
+            </span>
+            <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#next"></use></svg>
+          </a>
+        </div>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Received Bids | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/farmer/css/farmer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/farmer/js/received-bids.js"></script>
+</head>
+<body class="farmer-shell" data-portal="farmer" data-page="received-bids" data-locale-namespace="farmer" data-title-key="farmer.bids.title" data-auth-required="farmer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="farmer-layout">
+    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="farmer-main-column">
+      <header class="portal-topbar" id="farmer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="farmer.bids.title">Received Bids</h1>
+            <p class="portal-page-subtitle" data-i18n="farmer.bids.subtitle">Review and manage buyer purchase offers</p>
+          </div>
+          <span class="badge badge-demo" data-i18n="farmer.common.demo_label">Demo</span>
+        </div>
+
+        <div class="notice" id="bids-feedback" hidden role="status"></div>
+
+        <section class="gross-preview">
+          <strong data-i18n="farmer.bids.accepted_total">Accepted Sales Value</strong>
+          <div class="gross-amount" id="bids-accepted-total">₹0</div>
+        </section>
+
+        <div class="records-list" id="bids-container"></div>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+    </div>
+  </div>
+</body>
+</html>

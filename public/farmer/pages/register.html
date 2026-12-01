@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Farmer Registration | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/farmer/css/authentication.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/farmer/js/authentication.js"></script>
+</head>
+<body data-portal="farmer" data-page="register" data-locale-namespace="farmer" data-title-key="farmer.register.title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main" tabindex="-1">
+        <article class="card auth-card">
+          <div class="auth-header">
+            <span class="auth-badge" data-i18n="farmer.auth.demo_badge">Demo Prototype</span>
+            <h1 data-i18n="farmer.register.title">Farmer Registration</h1>
+            <p class="page-description" data-i18n="farmer.register.description">Choose one demo verification method to continue.</p>
+          </div>
+          <div class="method-list">
+            <a class="method-choice" href="/farmer/pages/aadhaar-verification.html?method=camera" data-method="camera">
+              <span class="method-symbol" aria-hidden="true">
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#camera"></use></svg>
+              </span>
+              <span class="method-copy">
+                <span class="method-title" data-i18n="farmer.method.camera_title">Demo Aadhaar + Camera Verification</span>
+                <span class="supporting" data-i18n="farmer.method.camera_desc">Enter demo Aadhaar and verify face presence with your camera.</span>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#next"></use></svg>
+            </a>
+            <a class="method-choice" href="/farmer/pages/aadhaar-verification.html?method=otp" data-method="otp">
+              <span class="method-symbol" aria-hidden="true">
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#phone"></use></svg>
+              </span>
+              <span class="method-copy">
+                <span class="method-title" data-i18n="farmer.method.otp_title">Demo Aadhaar + Simulated OTP</span>
+                <span class="supporting" data-i18n="farmer.method.otp_desc">Enter demo Aadhaar and any 6-digit demo verification code.</span>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#next"></use></svg>
+            </a>
+          </div>
+        </article>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

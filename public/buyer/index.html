@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Welcome to the Buyer Portal | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-auth.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/authentication.js"></script>
+</head>
+<body data-portal="buyer" data-page="entry" data-locale-namespace="buyer" data-title-key="entry.buyer_title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main entry-main" tabindex="-1">
+        <article class="card entry-card">
+          <img class="card-image" src="/design-system/assets/images/buyer.svg" width="700" height="280" alt="">
+          <div class="entry-copy">
+            <span class="auth-badge" data-i18n="buyer.auth.demo_badge">Demo Prototype</span>
+            <h1 data-i18n="entry.buyer_title">Welcome to the Buyer Portal</h1>
+            <p data-i18n="buyer.entry.subtitle">Register once or sign in to browse vegetables and place bids.</p>
+            <div class="method-list full-width">
+              <a class="button button-primary" href="/buyer/pages/register.html" data-route="buyerRegister">
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#user"></use></svg>
+                <span data-i18n="buyer.entry.new_registration">New Buyer Registration</span>
+              </a>
+              <a class="button button-outline" href="/buyer/pages/login.html" data-route="buyerLogin">
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#lock"></use></svg>
+                <span data-i18n="buyer.entry.existing_login">Existing Buyer Login</span>
+              </a>
+            </div>
+            <a class="button button-secondary" href="/common/pages/portal-selection.html" data-route="portals">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#back"></use></svg>
+              <span data-i18n="nav.portals">Back to portal selection</span>
+            </a>
+          </div>
+        </article>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

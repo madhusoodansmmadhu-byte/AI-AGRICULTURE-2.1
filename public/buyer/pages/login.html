@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buyer Login | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-auth.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/authentication.js"></script>
+</head>
+<body data-portal="buyer" data-page="login" data-locale-namespace="buyer" data-title-key="buyer.login.title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main" tabindex="-1">
+        <article class="card auth-card">
+          <div class="auth-header">
+            <span class="auth-badge" data-i18n="buyer.auth.demo_badge">Demo Prototype</span>
+            <span class="auth-icon-circle" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#lock"></use></svg>
+            </span>
+            <h1 data-i18n="buyer.login.title">Buyer Login</h1>
+            <p class="page-description" data-i18n="buyer.login.description">Sign in with your registered demo mobile number and simulated OTP.</p>
+          </div>
+          <div class="demo-notice" role="note">
+            <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#info"></use></svg>
+            <span data-i18n="buyer.otp.demo_notice">Demo only — no actual SMS is sent. Enter any six-digit numeric code.</span>
+          </div>
+          <form class="auth-form" id="buyer-login-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="login-mobile" data-i18n="buyer.mobile.label">10-Digit Demo Mobile Number</label>
+              <div class="inline-input-row">
+                <input
+                  class="field-control"
+                  id="login-mobile"
+                  name="mobile"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  autocomplete="off"
+                  placeholder="0000000005"
+                  data-voice-key="registration.enter_mobile"
+                  required
+                >
+                <button class="button button-secondary" type="button" id="login-send-otp-btn">
+                  <span data-i18n="buyer.mobile.send_otp_btn">Send OTP</span>
+                </button>
+              </div>
+            </div>
+            <div class="field" id="login-otp-group" hidden>
+              <label class="field-label" for="login-otp" data-i18n="buyer.otp.label">6-Digit Demo OTP</label>
+              <input
+                class="field-control"
+                id="login-otp"
+                name="otp"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                autocomplete="one-time-code"
+                placeholder="123456"
+                data-voice-key="verification.enter_otp"
+              >
+            </div>
+            <div class="notice notice-error" id="login-status" role="alert" hidden></div>
+            <div class="auth-actions">
+              <button class="button button-primary" type="submit" id="login-submit" disabled>
+                <span data-i18n="buyer.login.submit_btn">Login</span>
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#arrow"></use></svg>
+              </button>
+              <a class="button button-outline" href="/buyer/pages/register.html">
+                <span data-i18n="buyer.login.new_buyer_link">New Buyer? Register Here</span>
+              </a>
+            </div>
+          </form>
+        </article>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

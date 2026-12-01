@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="Garlic">
+  <rect width="120" height="100" rx="18" fill="#F8FAFC"/>
+  <ellipse cx="60" cy="84" rx="32" ry="7" fill="#E2E8F0"/>
+  <path d="M60 20c-4 14-26 20-26 40 0 14 12 22 26 22s26-8 26-22c0-20-22-26-26-40Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2.5"/>
+  <path d="M60 22c-2 16-12 24-12 40 0 10 5 18 12 20m0-60c2 16 12 24 12 40 0 10-5 18-12 20" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M57 21h6l-1-7h-4l-1 7Z" fill="#D6D3D1"/>
+  <path d="M44 79c5 3 27 3 32 0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

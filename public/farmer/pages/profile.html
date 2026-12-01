@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Profile | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/farmer/css/farmer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/farmer/js/profile.js"></script>
+</head>
+<body class="farmer-shell" data-portal="farmer" data-page="profile" data-locale-namespace="farmer" data-title-key="farmer.profile.title" data-auth-required="farmer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="farmer-layout">
+    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="farmer-main-column">
+      <header class="portal-topbar" id="farmer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="farmer.profile.title">My Profile</h1>
+            <p class="portal-page-subtitle" data-i18n="farmer.profile.subtitle">View and manage your registered farmer account</p>
+          </div>
+          <button type="button" class="button button-outline" id="toggle-edit-btn">
+            <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#edit"></use></svg>
+            <span data-i18n="farmer.profile.edit_btn">Edit Profile</span>
+          </button>
+        </div>
+
+        <div class="notice" id="profile-feedback" hidden role="status"></div>
+
+        <section class="panel-card" id="profile-view-card">
+          <div class="record-header">
+            <div class="record-title-wrap">
+              <img class="welcome-avatar" src="/design-system/assets/images/farmer.svg" alt="" width="64" height="64">
+              <div>
+                <h2 class="panel-title" id="view-fullname">—</h2>
+                <div class="supporting"><span data-i18n="farmer.profile.farmer_id">Farmer ID</span>: <strong id="view-farmer-id">—</strong></div>
+              </div>
+            </div>
+            <span class="badge badge-success" id="view-verify-status">—</span>
+          </div>
+
+          <div class="record-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="farmer.details.mobile_label">Mobile Number</span>
+              <span class="meta-val" id="view-mobile">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="farmer.profile.aadhaar_demo">Demo Aadhaar (Masked)</span>
+              <span class="meta-val" id="view-aadhaar">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="farmer.profile.location_heading">Registered Location</span>
+              <span class="meta-val" id="view-location">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="farmer.profile.lang_label">Preferred Language</span>
+              <span class="meta-val" id="view-language">—</span>
+            </div>
+          </div>
+
+          <div class="record-actions">
+            <button type="button" class="button button-outline" id="profile-logout-btn">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#logout"></use></svg>
+              <span data-i18n="farmer.dashboard.logout">Logout</span>
+            </button>
+          </div>
+        </section>
+
+        <form class="panel-card" id="profile-edit-form" hidden novalidate>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="edit-fullname" data-i18n="farmer.details.name_label">Full Name</label>
+              <input class="field-control" id="edit-fullname" name="fullName" type="text" required maxlength="100" data-voice-key="registration.enter_name">
+            </div>
+            <div>
+              <label class="field-label" for="edit-mobile" data-i18n="farmer.details.mobile_label">Mobile Number</label>
+              <input class="field-control" id="edit-mobile" name="mobile" type="tel" inputmode="numeric" pattern="\d{10}" maxlength="10" required data-voice-key="registration.enter_mobile">
+            </div>
+            <div>
+              <label class="field-label" for="edit-state" data-i18n="farmer.profile.state">State</label>
+              <input class="field-control" id="edit-state" name="state" type="text" required maxlength="60" data-voice-key="registration.enter_state">
+            </div>
+            <div>
+              <label class="field-label" for="edit-district" data-i18n="farmer.profile.district">District</label>
+              <input class="field-control" id="edit-district" name="district" type="text" required maxlength="60" data-voice-key="registration.enter_district">
+            </div>
+            <div>
+              <label class="field-label" for="edit-taluk" data-i18n="farmer.profile.taluk">Taluk</label>
+              <input class="field-control" id="edit-taluk" name="taluk" type="text" required maxlength="60" data-voice-key="registration.enter_taluk">
+            </div>
+            <div>
+              <label class="field-label" for="edit-village" data-i18n="farmer.profile.village">Village / Town</label>
+              <input class="field-control" id="edit-village" name="village" type="text" required maxlength="80" data-voice-key="registration.enter_village">
+            </div>
+            <div>
+              <label class="field-label" for="edit-language" data-i18n="farmer.profile.lang_label">Preferred Language</label>
+              <select class="field-control" id="edit-language" name="preferredLanguage">
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+              </select>
+            </div>
+          </div>
+          <div class="record-actions">
+            <button type="submit" class="button button-primary" id="save-profile-btn" data-i18n="farmer.profile.save_btn">Save Changes</button>
+            <button type="button" class="button button-outline" id="cancel-edit-btn" data-i18n="farmer.profile.cancel_btn">Cancel</button>
+          </div>
+        </form>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+    </div>
+  </div>
+</body>
+</html>

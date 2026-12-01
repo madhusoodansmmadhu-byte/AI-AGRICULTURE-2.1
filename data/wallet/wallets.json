@@ -1,0 +1,38 @@
+[
+  {
+    "walletId": "WAL-FARMER-F001",
+    "ownerRole": "farmer",
+    "ownerId": "F001",
+    "currency": "INR",
+    "balancePaise": 0,
+    "reservedPaise": 0,
+    "status": "active",
+    "demo": true,
+    "createdAt": "2026-12-01T06:08:16.747Z",
+    "updatedAt": "2026-12-01T06:08:16.747Z"
+  },
+  {
+    "walletId": "WAL-FARMER-F002",
+    "ownerRole": "farmer",
+    "ownerId": "F002",
+    "currency": "INR",
+    "balancePaise": 0,
+    "reservedPaise": 0,
+    "status": "active",
+    "demo": true,
+    "createdAt": "2026-12-01T06:08:16.755Z",
+    "updatedAt": "2026-12-01T06:08:16.755Z"
+  },
+  {
+    "walletId": "WAL-BUYER-BUY004",
+    "ownerRole": "buyer",
+    "ownerId": "BUY004",
+    "currency": "INR",
+    "balancePaise": 0,
+    "reservedPaise": 0,
+    "status": "active",
+    "demo": true,
+    "createdAt": "2026-12-01T06:08:16.755Z",
+    "updatedAt": "2026-12-01T06:08:16.755Z"
+  }
+]

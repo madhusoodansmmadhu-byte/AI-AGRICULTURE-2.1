@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "modelVersion": "0.0.0-pending",
+  "modelPresent": false,
+  "modelFilename": "vegetable_classifier.tflite",
+  "sha256": null,
+  "architecture": "MobileNetV2 (planned via training/vegetable-classifier/training-notebook.ipynb)",
+  "runtime": "@mediapipe/tasks-vision@^1.2.3 ImageClassifier",
+  "inputDimensions": [224, 224, 3],
+  "confidenceThreshold": 0.65,
+  "thresholdCalibrated": false,
+  "labels": [
+    "tomato",
+    "onion",
+    "potato",
+    "green-chilli",
+    "cabbage",
+    "carrot",
+    "garlic",
+    "other"
+  ],
+  "labelToCatalogMap": {
+    "tomato": "tomato",
+    "onion": "onion",
+    "potato": "potato",
+    "green-chilli": "green-chilli",
+    "cabbage": "cabbage",
+    "carrot": "carrot",
+    "garlic": "garlic",
+    "other": null
+  },
+  "evaluation": null,
+  "compatibilityNotes": "Place the Colab-trained vegetable_classifier.tflite model at public/models/vegetable_classifier.tflite and update sha256, modelPresent, and evaluation."
+}

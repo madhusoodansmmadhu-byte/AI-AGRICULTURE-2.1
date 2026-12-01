@@ -1,0 +1,247 @@
+.auth-card {
+  padding: var(--s5);
+  display: grid;
+  gap: var(--s4);
+}
+
+.auth-header {
+  display: grid;
+  gap: var(--s2);
+  text-align: center;
+  justify-items: center;
+}
+
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s3);
+  border-radius: var(--radius-pill);
+  background: var(--sky);
+  color: var(--navy);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.auth-icon-circle {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--light-blue);
+  color: var(--primary);
+}
+
+.auth-icon-circle .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.method-list {
+  display: grid;
+  gap: var(--s3);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.method-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  min-height: 4.5rem;
+  padding: var(--s3) var(--s4);
+  border: 1.5px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  color: var(--navy);
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  text-align: start;
+  width: 100%;
+  cursor: pointer;
+}
+
+.method-choice:hover,
+.method-choice:focus-visible {
+  background: var(--light-blue);
+  border-color: var(--primary);
+}
+
+.method-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: .65rem;
+  color: var(--white);
+  background: linear-gradient(140deg, var(--action-top), var(--primary));
+}
+
+.method-copy {
+  display: grid;
+  gap: var(--s1);
+  flex: 1;
+  min-width: 0;
+}
+
+.method-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.auth-form {
+  display: grid;
+  gap: var(--s4);
+}
+
+.auth-actions {
+  display: grid;
+  gap: var(--s3);
+}
+
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-control);
+  background: var(--light-blue);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-size: .9375rem;
+}
+
+.demo-notice .icon {
+  flex: none;
+  color: var(--primary);
+  margin-top: .125rem;
+}
+
+.camera-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #0b1f3a;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 2px solid var(--control-border);
+}
+
+.camera-video,
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-video {
+  transform: scaleX(-1);
+}
+
+.camera-frame-guides {
+  position: absolute;
+  inset: 14% 20%;
+  pointer-events: none;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 1rem;
+  transition: border-color .2s ease;
+}
+
+.camera-frame-guides.is-ready {
+  border-color: #22c55e;
+  border-style: solid;
+}
+
+.camera-checklist {
+  display: grid;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.camera-checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--text);
+  font-size: .9375rem;
+}
+
+.camera-checklist .icon {
+  color: var(--success);
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.form-grid-two {
+  display: grid;
+  gap: var(--s4);
+}
+
+@media (min-width: 640px) {
+  .form-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.summary-list {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  padding-block: var(--s1);
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.summary-value {
+  color: var(--navy);
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: .25rem var(--s3);
+  border-radius: var(--radius-pill);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.status-pill-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-pill-demo {
+  background: var(--sky);
+  color: var(--primary);
+}

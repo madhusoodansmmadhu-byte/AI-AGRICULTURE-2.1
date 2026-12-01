@@ -1,0 +1,79 @@
+[
+  {
+    "vegetableId": "tomato",
+    "names": {
+      "en": "Tomato",
+      "kn": "ಟೊಮೇಟೊ",
+      "hi": "टमाटर"
+    },
+    "unit": "kg",
+    "image": "/farmer/assets/vegetables/tomato.svg",
+    "active": true
+  },
+  {
+    "vegetableId": "onion",
+    "names": {
+      "en": "Onion",
+      "kn": "ಈರುಳ್ಳಿ",
+      "hi": "प्याज"
+    },
+    "unit": "kg",
+    "image": "/farmer/assets/vegetables/onion.svg",
+    "active": true
+  },
+  {
+    "vegetableId": "garlic",
+    "names": {
+      "en": "Garlic",
+      "kn": "ಬೆಳ್ಳುಳ್ಳಿ",
+      "hi": "लहसुन"
+    },
+    "unit": "kg",
+    "image": "/farmer/assets/vegetables/garlic.svg",
+    "active": true
+  },
+  {
+    "vegetableId": "potato",
+    "names": {
+      "en": "Potato",
+      "kn": "ಆಲೂಗಡ್ಡೆ",
+      "hi": "आलू"
+    },
+    "unit": "kg",
+    "image": "/farmer/assets/vegetables/potato.svg",
+    "active": true
+  },
+  {
+    "vegetableId": "carrot",
+    "names": {
+      "en": "Carrot",
+      "kn": "ಕ್ಯಾರೆಟ್",
+      "hi": "गाजर"
+    },
+    "unit": "kg",
+    "image": "/farmer/assets/vegetables/carrot.svg",
+    "active": true
+  },
+  {
+    "vegetableId": "green-chilli",
+    "names": {
+      "en": "Green Chilli",
+      "kn": "ಹಸಿಮೆಣಸಿನಕಾಯಿ",
+      "hi": "हरी मिर्च"
+    },
+    "unit": "kg",
+    "image": "/farmer/assets/vegetables/green-chilli.svg",
+    "active": true
+  },
+  {
+    "vegetableId": "cabbage",
+    "names": {
+      "en": "Cabbage",
+      "kn": "ಎಲೆಕೋಸು",
+      "hi": "पत्तागोभी"
+    },
+    "unit": "kg",
+    "image": "/farmer/assets/vegetables/cabbage.svg",
+    "active": true
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "notificationId": "NTF-MX3ZSWB6-B6AD25",
+    "farmerId": "F002",
+    "type": "listing_published",
+    "relatedRecordId": "LST-MX3ZSWB4-56A043",
+    "localizedMessageKey": "farmer.notifications.msg_listing_published",
+    "vegetableId": "tomato",
+    "createdAt": "2026-12-01T01:02:40.530Z",
+    "read": false,
+    "demo": true
+  },
+  {
+    "notificationId": "NTF-MX44RMVP-1895A5",
+    "recipientRole": "farmer",
+    "type": "new_bid",
+    "relatedRecordId": "BID-MX44RMVP-F915B8",
+    "localizedMessageKey": "farmer.notifications.msg_new_bid",
+    "vegetableId": "tomato",
+    "listingId": "LST-MX3ZSWB4-56A043",
+    "createdAt": "2026-12-01T03:21:39.733Z",
+    "read": false,
+    "demo": true,
+    "farmerId": "F002"
+  },
+  {
+    "notificationId": "NTF-MX44RMVP-324FDB",
+    "recipientRole": "buyer",
+    "type": "bid_submitted",
+    "relatedRecordId": "BID-MX44RMVP-F915B8",
+    "localizedMessageKey": "buyer.notifications.msg_bid_submitted",
+    "vegetableId": "tomato",
+    "listingId": "LST-MX3ZSWB4-56A043",
+    "createdAt": "2026-12-01T03:21:39.733Z",
+    "read": false,
+    "demo": true,
+    "buyerId": "BUY004"
+  }
+]

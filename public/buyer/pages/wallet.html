@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buyer Wallet | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <link rel="stylesheet" href="/common/wallet/wallet.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/wallet.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="wallet" data-locale-namespace="buyer" data-title-key="wallet.buyer_title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <section class="page-head">
+          <div>
+            <h1 data-i18n="wallet.buyer_title">Buyer Wallet</h1>
+            <p class="supporting" data-i18n="wallet.buyer_subtitle">Add simulated funds, inspect bid reservations, and download payment receipts</p>
+          </div>
+          <span class="badge badge-demo" id="wallet-id-badge">—</span>
+        </section>
+
+        <div class="wallet-banner" role="note" data-i18n="wallet.demo_banner">DEMO WALLET — NO REAL MONEY</div>
+
+        <div class="notice notice-error wallet-inline-notice" id="wallet-load-error" hidden>
+          <span data-i18n="wallet.load_error">Unable to load wallet information.</span>
+          <button type="button" class="button button-outline" id="wallet-retry-btn" data-i18n="wallet.retry_btn">Retry</button>
+        </div>
+
+        <div class="notice wallet-inline-notice" id="wallet-feedback" role="status" hidden></div>
+
+        <section class="wallet-stats-grid" aria-label="Buyer Wallet Balances">
+          <div class="wallet-stat-card wallet-stat-primary">
+            <div class="stat-value" id="wallet-available-balance">₹0</div>
+            <div class="stat-label" data-i18n="wallet.available_balance">Available Balance</div>
+          </div>
+          <div class="wallet-stat-card">
+            <div class="stat-value" id="wallet-reserved-balance">₹0</div>
+            <div class="stat-label" data-i18n="wallet.reserved_balance">Reserved Balance</div>
+          </div>
+          <div class="wallet-stat-card">
+            <div class="stat-value" id="wallet-total-balance">₹0</div>
+            <div class="stat-label" data-i18n="wallet.total_balance">Total Balance</div>
+          </div>
+          <div class="wallet-stat-card">
+            <div class="stat-value" id="wallet-settled-purchases">₹0</div>
+            <div class="stat-label" data-i18n="wallet.total_purchases">Total Settled Purchases</div>
+          </div>
+        </section>
+
+        <div class="wallet-disclaimer-box" data-i18n="wallet.available_explainer">Available balance excludes funds reserved for pending bids. Rejected or invalidated bids release reserved funds automatically.</div>
+
+        <section class="panel-card" aria-labelledby="recharge-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="recharge-heading" data-i18n="wallet.add_demo_money">Add Demo Money</h2>
+          </div>
+          <div class="wallet-disclaimer-box" data-i18n="wallet.recharge_disclaimer">This adds simulated money only. No real payment is collected.</div>
+          <div class="wallet-preset-row" id="wallet-presets"></div>
+          <form id="wallet-action-form" novalidate>
+            <div class="form-row">
+              <label class="field-label" for="wallet-amount-input" data-i18n="wallet.recharge_amount_label">Recharge Amount (INR)</label>
+              <input class="field-control" id="wallet-amount-input" type="number" min="1" max="100000" step="0.01" placeholder="1000" required>
+            </div>
+            <div class="record-actions">
+              <button type="submit" class="button button-primary" data-i18n="wallet.add_money_btn">Add Demo Money</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel-card" aria-labelledby="reservations-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="reservations-heading" data-i18n="wallet.view_reservations">Bid Fund Reservations</h2>
+          </div>
+          <div class="records-list" id="buyer-reservations-list"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="history-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="history-heading" data-i18n="wallet.history_title">Wallet Transaction History</h2>
+          </div>
+          <div class="filter-tabs" id="wallet-filter-tabs">
+            <button type="button" class="tab-btn" data-filter="all" aria-pressed="true" data-i18n="wallet.filter_all">All</button>
+            <button type="button" class="tab-btn" data-filter="recharges" aria-pressed="false" data-i18n="wallet.filter_recharges">Demo Recharges</button>
+            <button type="button" class="tab-btn" data-filter="reservations" aria-pressed="false" data-i18n="wallet.filter_reservations">Reservations</button>
+            <button type="button" class="tab-btn" data-filter="released" aria-pressed="false" data-i18n="wallet.filter_released">Released Funds</button>
+            <button type="button" class="tab-btn" data-filter="debits" aria-pressed="false" data-i18n="wallet.filter_debits">Debits</button>
+          </div>
+          <div class="records-list" id="wallet-history-list"></div>
+          <div class="wallet-pagination">
+            <span class="supporting" id="wallet-page-info">Page 1 of 1</span>
+            <div class="record-actions">
+              <button type="button" class="button button-outline" id="wallet-prev-page" disabled data-i18n="wallet.prev_page">Previous</button>
+              <button type="button" class="button button-outline" id="wallet-next-page" disabled data-i18n="wallet.next_page">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="wallet-confirm-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wallet-confirm-heading">
+      <h2 class="panel-title" id="wallet-confirm-heading" data-i18n="wallet.confirm_recharge_title">Confirm Demo Recharge</h2>
+      <p class="supporting" id="wallet-confirm-text">—</p>
+      <div class="record-actions">
+        <button type="button" class="button button-outline" id="wallet-confirm-cancel-btn" data-i18n="wallet.cancel_btn">Cancel</button>
+        <button type="button" class="button button-success" id="wallet-confirm-submit-btn" data-i18n="wallet.confirm_recharge_btn">Confirm Recharge</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="wallet-receipt-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wallet-receipt-heading">
+      <h2 class="panel-title" id="wallet-receipt-heading" data-i18n="wallet.receipt_title">Payment Receipt</h2>
+      <div id="wallet-receipt-body"></div>
+      <div class="record-actions">
+        <button type="button" class="button button-outline" id="wallet-receipt-close-btn" data-i18n="wallet.close_btn">Close</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

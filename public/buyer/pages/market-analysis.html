@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Market Price Analysis | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/market-analysis.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="market-analysis" data-locale-namespace="buyer" data-title-key="buyer.market.title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="buyer.market.title">Market Price Analysis</h1>
+            <p class="portal-page-subtitle" data-i18n="buyer.market.subtitle">Compare historical demo market rates and statistical estimates</p>
+          </div>
+          <span class="badge badge-demo" data-i18n="buyer.market.demo_badge">DEMO Market Data</span>
+        </div>
+
+        <section class="panel-card">
+          <div class="form-grid-2 form-grid-align-end">
+            <div>
+              <label class="field-label" for="market-veg-select" data-i18n="buyer.market.select_veg">Select Vegetable</label>
+              <select class="field-control" id="market-veg-select"></select>
+            </div>
+            <div class="veg-meta-row">
+              <img class="veg-thumb-md" id="market-veg-img" src="/farmer/assets/vegetables/tomato.svg" alt="">
+              <div>
+                <div class="supporting"><strong id="market-name">—</strong></div>
+                <div class="supporting"><span data-i18n="buyer.market.record_date">Record date</span>: <strong id="market-date">—</strong></div>
+                <div class="supporting" id="market-source">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-notice" role="note" id="stale-dataset-note" hidden>
+            <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#info"></use></svg>
+            <span id="stale-dataset-text"></span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="metric-latest">—</div>
+              <div class="stat-label" data-i18n="buyer.market.latest_price">Latest Recorded Demo Price</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-previous">—</div>
+              <div class="stat-label" data-i18n="buyer.market.previous_price">Previous Recorded Price</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-daily-change">—</div>
+              <div class="stat-label" data-i18n="buyer.market.daily_change">Daily Change</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-weekly-change">—</div>
+              <div class="stat-label" data-i18n="buyer.market.weekly_change">Weekly Change</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-monthly-change">—</div>
+              <div class="stat-label" data-i18n="buyer.market.monthly_change">Monthly Change</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-trend-dir">—</div>
+              <div class="stat-label" data-i18n="buyer.market.trend_label">Trend</div>
+            </div>
+          </div>
+
+          <div class="segmented-tabs" role="group" aria-label="Chart Period">
+            <button type="button" class="tab-btn" data-mode="day" aria-pressed="false" data-i18n="buyer.market.tab_day">Day</button>
+            <button type="button" class="tab-btn" data-mode="trend" aria-pressed="true" data-i18n="buyer.market.tab_week">7 Days</button>
+            <button type="button" class="tab-btn" data-mode="monthly" aria-pressed="false" data-i18n="buyer.market.tab_month">1 Month</button>
+            <button type="button" class="tab-btn" data-mode="forecast" aria-pressed="false" data-i18n="buyer.market.tab_forecast">Next Week</button>
+          </div>
+
+          <div class="chart-container" id="chart-container"></div>
+
+          <div class="record-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.market.period_min">Period Minimum</span>
+              <span class="meta-val" id="period-min">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.market.period_avg">Period Average</span>
+              <span class="meta-val" id="period-avg">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.market.period_max">Period Maximum</span>
+              <span class="meta-val" id="period-max">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title" data-i18n="buyer.market.forecast_title">Next Week Estimated Outlook (Demo)</h2>
+            <span class="badge badge-demo" data-i18n="buyer.market.estimate_badge">Statistical Estimate</span>
+          </div>
+          <div class="record-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.market.next_week_est">Estimated Next-Week Price</span>
+              <span class="meta-val" id="forecast-mid">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.market.next_week_range">Estimated Price Range</span>
+              <span class="meta-val" id="forecast-range">—</span>
+            </div>
+          </div>
+          <p class="supporting" id="forecast-method">—</p>
+          <p class="supporting" data-i18n="buyer.market.forecast_disclaimer">Statistical demo estimate only, not a guaranteed future market price.</p>
+          <div class="record-actions">
+            <a class="button button-primary" id="market-browse-btn" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.market.browse_veg_btn">Browse Listings</a>
+            <a class="button button-outline" id="market-back-listing-btn" href="/buyer/pages/vegetable-details.html" hidden data-i18n="buyer.market.back_listing_btn">Back to Listing Details</a>
+          </div>
+        </section>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+</body>
+</html>

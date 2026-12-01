@@ -1,0 +1,11 @@
+.field { display: grid; gap: var(--s2); }
+.field-label { font-size: 1rem; font-weight: 650; color: var(--navy); }
+.field-control {
+  width: 100%; min-width: 0; min-height: var(--touch);
+  border: 1px solid var(--control-border); border-radius: var(--radius-control);
+  padding: var(--s2) var(--s3); background-color: var(--white); color: var(--text);
+}
+.field-control[aria-invalid="true"] { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: .875rem; }
+.choice-label { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--touch); }
+:is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--primary); }

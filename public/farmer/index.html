@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Welcome to the Farmer Portal | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/farmer/css/authentication.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/farmer/js/authentication.js"></script>
+</head>
+<body data-portal="farmer" data-page="entry" data-locale-namespace="farmer" data-title-key="entry.farmer_title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main entry-main" tabindex="-1">
+        <article class="card entry-card">
+          <img class="card-image" src="/design-system/assets/images/farmer.svg" width="700" height="280" alt="">
+          <div class="entry-copy">
+            <span class="auth-badge" data-i18n="farmer.auth.demo_badge">Demo Prototype</span>
+            <h1 data-i18n="entry.farmer_title">Welcome to the Farmer Portal</h1>
+            <p data-i18n="farmer.entry.subtitle">Register once or sign in to access your farmer account.</p>
+            <div class="method-list full-width">
+              <a class="button button-primary" href="/farmer/pages/register.html" data-farmer-route="register">
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#user"></use></svg>
+                <span data-i18n="farmer.entry.new_registration">New Farmer Registration</span>
+              </a>
+              <a class="button button-outline" href="/farmer/pages/login.html" data-farmer-route="login">
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#lock"></use></svg>
+                <span data-i18n="farmer.entry.existing_login">Existing Farmer Login</span>
+              </a>
+            </div>
+            <a class="button button-secondary" href="/common/pages/portal-selection.html" data-route="portals">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#back"></use></svg>
+              <span data-i18n="nav.portals">Back to portal selection</span>
+            </a>
+          </div>
+        </article>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

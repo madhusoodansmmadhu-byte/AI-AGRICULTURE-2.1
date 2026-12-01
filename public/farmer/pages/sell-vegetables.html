@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sell Vegetables | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/farmer/css/farmer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/farmer/js/sell-vegetables.js"></script>
+</head>
+<body class="farmer-shell" data-portal="farmer" data-page="sell-vegetables" data-locale-namespace="farmer" data-title-key="farmer.sell.title" data-auth-required="farmer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="farmer-layout">
+    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="farmer-main-column">
+      <header class="portal-topbar" id="farmer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="farmer.sell.title">Sell Vegetables</h1>
+            <p class="portal-page-subtitle" data-i18n="farmer.sell.subtitle">Choose how you want to select your vegetable</p>
+          </div>
+        </div>
+
+        <section class="form-grid-2" aria-label="Selection Methods">
+          <div class="panel-card panel-card-active">
+            <h2 class="panel-title">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#box"></use></svg>
+              <span data-i18n="farmer.sell.method_list">Select from List</span>
+            </h2>
+            <p class="supporting" data-i18n="farmer.sell.method_list_desc">Browse supported vegetable catalog</p>
+          </div>
+          <a class="panel-card panel-card-link" href="/farmer/pages/scan-vegetable.html">
+            <h2 class="panel-title">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#camera"></use></svg>
+              <span data-i18n="farmer.sell.method_camera">Scan with Camera</span>
+            </h2>
+            <p class="supporting" data-i18n="farmer.sell.method_camera_desc">Use camera to recognize harvest</p>
+          </a>
+        </section>
+
+        <section class="panel-card" aria-labelledby="catalog-heading">
+          <h2 class="panel-title" id="catalog-heading" data-i18n="farmer.sell.select_prompt">Select a vegetable to continue</h2>
+          <div class="veg-grid" id="vegetable-grid"></div>
+        </section>
+
+        <section class="panel-card" id="selected-veg-bar" hidden>
+          <div class="record-header">
+            <div class="record-title-wrap">
+              <img class="veg-thumb-md" id="selected-veg-img" src="/farmer/assets/vegetables/tomato.svg" alt="">
+              <div>
+                <div class="supporting" data-i18n="farmer.sell.selected_label">Selected</div>
+                <strong class="panel-title" id="selected-veg-name">—</strong>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="button button-primary" id="go-market-btn" href="/farmer/pages/market-prices.html" data-i18n="farmer.sell.confirm_btn">Continue to Market Analysis</a>
+              <a class="button button-outline" id="go-listing-btn" href="/farmer/pages/create-listing.html" data-i18n="farmer.sell.continue_listing">Create Listing</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+    </div>
+  </div>
+</body>
+</html>

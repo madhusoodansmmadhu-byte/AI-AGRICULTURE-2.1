@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buyer Dashboard | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/dashboard.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="dashboard" data-locale-namespace="buyer" data-title-key="buyer.dashboard.title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <section class="welcome-banner" aria-labelledby="welcome-heading">
+          <img class="welcome-avatar" src="/design-system/assets/images/buyer.svg" alt="" width="68" height="68">
+          <div class="welcome-meta">
+            <h1 class="welcome-name" id="welcome-heading">—</h1>
+            <div class="welcome-id-row">
+              <span><span data-i18n="buyer.profile.buyer_id">Buyer ID</span>: <strong id="buyer-id">—</strong></span>
+              <span class="badge badge-success" id="buyer-verify-badge" data-i18n="buyer.dashboard.verified_otp">Demo OTP Verified</span>
+            </div>
+            <div class="welcome-location">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#map-pin"></use></svg>
+              <span id="buyer-location">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="services-heading">
+          <h2 class="sr-only" id="services-heading" data-i18n="buyer.services.title">Buyer Services</h2>
+          <div class="services-grid-buyer">
+            <a class="service-tile service-tile-primary" href="/buyer/pages/browse-vegetables.html">
+              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#cart"></use></svg></span>
+              <span class="service-tile-title" data-i18n="buyer.services.browse_title">Browse Vegetables</span>
+              <span class="service-tile-desc" data-i18n="buyer.services.browse_desc">Explore live farmer produce</span>
+            </a>
+            <a class="service-tile" href="/buyer/pages/market-analysis.html">
+              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#chart"></use></svg></span>
+              <span class="service-tile-title" data-i18n="buyer.services.market_title">Market Analysis</span>
+              <span class="service-tile-desc" data-i18n="buyer.services.market_desc">Trends &amp; demo forecasts</span>
+            </a>
+            <a class="service-tile" href="/buyer/pages/my-bids.html">
+              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#gavel"></use></svg></span>
+              <span class="service-tile-title" data-i18n="buyer.services.bids_title">My Bids</span>
+              <span class="service-tile-desc" data-i18n="buyer.services.bids_desc">Track bid status</span>
+            </a>
+            <a class="service-tile" href="/buyer/pages/purchase-history.html">
+              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#history"></use></svg></span>
+              <span class="service-tile-title" data-i18n="buyer.services.history_title">Purchase History</span>
+              <span class="service-tile-desc" data-i18n="buyer.services.history_desc">Accepted demo purchases</span>
+            </a>
+            <a class="service-tile" href="/buyer/pages/my-requirements.html">
+              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#clipboard"></use></svg></span>
+              <span class="service-tile-title" data-i18n="buyer.services.requirements_title">My Requirements</span>
+              <span class="service-tile-desc" data-i18n="buyer.services.requirements_desc">Publish demand &amp; view offers</span>
+            </a>
+            <a class="service-tile" href="/buyer/pages/wallet.html">
+              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#wallet"></use></svg></span>
+              <span class="service-tile-title" data-i18n="wallet.my_wallet">My Wallet</span>
+              <span class="service-tile-desc" id="tile-buyer-wallet-balance">₹0</span>
+            </a>
+            <a class="service-tile" href="/buyer/pages/profile.html">
+              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#user"></use></svg></span>
+              <span class="service-tile-title" data-i18n="buyer.services.profile_title">My Profile</span>
+              <span class="service-tile-desc" data-i18n="buyer.services.profile_desc">Account &amp; location</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Account Statistics">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-pending-bids">0</div>
+            <div class="stat-label" data-i18n="buyer.stats.pending_bids">Pending Bids</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-accepted-bids">0</div>
+            <div class="stat-label" data-i18n="buyer.stats.accepted_bids">Accepted Bids</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-purchase-value">₹0</div>
+            <div class="stat-label" data-i18n="buyer.stats.purchase_value">Demo Purchase Value</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-wallet-balance">₹0</div>
+            <div class="stat-label" data-i18n="wallet.available_balance">Available Balance</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-unread-notifs">0</div>
+            <div class="stat-label" data-i18n="buyer.stats.unread_notifications">Unread Alerts</div>
+          </div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="recent-listings-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="recent-listings-heading">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#sprout"></use></svg>
+              <span data-i18n="buyer.dashboard.recent_vegetables">Recently Available Vegetables</span>
+            </h2>
+            <a class="button button-outline" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.dashboard.view_all">View All</a>
+          </div>
+          <div class="listings-grid" id="recent-listings-grid"></div>
+        </section>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Registration Successful | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-auth.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/authentication.js"></script>
+</head>
+<body data-portal="buyer" data-page="registration-success" data-locale-namespace="buyer" data-title-key="buyer.success.title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main" tabindex="-1">
+        <article class="card auth-card">
+          <div class="auth-header">
+            <span class="auth-icon-circle" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#check"></use></svg>
+            </span>
+            <h1 data-i18n="buyer.success.title">Registration Successful!</h1>
+            <p class="page-description" data-i18n="buyer.success.description">Your buyer account has been created locally.</p>
+          </div>
+          <div class="summary-list">
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="buyer.details.name_label">Full Name</span>
+              <span class="summary-value" id="success-buyer-name">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="buyer.success.buyer_id">Buyer ID</span>
+              <span class="summary-value" id="success-buyer-id">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="buyer.success.demo_verification">Demo verification</span>
+              <span class="status-pill status-pill-demo" data-i18n="buyer.success.completed">Completed (Demo)</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="buyer.success.auto_login">Automatic login</span>
+              <span class="status-pill status-pill-success" data-i18n="buyer.success.enabled">Enabled</span>
+            </div>
+          </div>
+          <div class="auth-actions">
+            <a class="button button-primary" href="/buyer/pages/dashboard.html">
+              <span data-i18n="buyer.success.go_dashboard">Open Buyer Dashboard</span>
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#arrow"></use></svg>
+            </a>
+          </div>
+        </article>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

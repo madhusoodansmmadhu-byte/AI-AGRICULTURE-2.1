@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vegetable Details | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/vegetable-details.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="vegetable-details" data-locale-namespace="buyer" data-title-key="buyer.details_page.title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="buyer.details_page.title">Vegetable Details</h1>
+            <p class="portal-page-subtitle" data-i18n="buyer.details_page.subtitle">Inspect produce listing terms before placing a bid</p>
+          </div>
+          <a class="button button-outline" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.details_page.back_marketplace">Back to Marketplace</a>
+        </div>
+
+        <div class="notice notice-error" id="details-error" role="alert" hidden></div>
+
+        <section class="panel-card" id="listing-details-card" hidden>
+          <div class="details-hero">
+            <img class="veg-hero-img" id="detail-veg-img" src="/farmer/assets/vegetables/tomato.svg" alt="" width="120" height="104">
+            <div>
+              <div class="badge-row">
+                <h2 class="portal-page-title" id="detail-veg-name">—</h2>
+                <span class="badge badge-success" id="detail-status-badge">—</span>
+              </div>
+              <p class="portal-page-subtitle" id="detail-farmer-line">—</p>
+            </div>
+          </div>
+
+          <div class="notice notice-error" id="detail-unavailable-notice" role="status" hidden></div>
+
+          <div class="record-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.browse.available_qty">Available Quantity</span>
+              <span class="meta-val" id="detail-qty">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.browse.quality_label">Quality Grade</span>
+              <span class="meta-val" id="detail-grade">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.browse.location_label">Selling Location</span>
+              <span class="meta-val" id="detail-location">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.browse.expected_price">Farmer Price Range</span>
+              <span class="meta-val price-highlight" id="detail-price-range">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.details_page.market_ref">Latest Recorded Demo Market Price</span>
+              <span class="meta-val" id="detail-market-ref">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="buyer.details_page.listed_date">Listing Date</span>
+              <span class="meta-val" id="detail-listed-date">—</span>
+            </div>
+          </div>
+
+          <div class="record-actions">
+            <a class="button button-primary" id="detail-place-bid-btn" href="/buyer/pages/place-bid.html" data-i18n="buyer.browse.place_bid">Place a Bid</a>
+            <a class="button button-secondary" id="detail-market-btn" href="/buyer/pages/market-analysis.html" data-i18n="buyer.services.market_title">Market Analysis</a>
+            <a class="button button-outline" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.details_page.back_marketplace">Back to Marketplace</a>
+          </div>
+        </section>
+
+        <section class="panel-card" id="other-listings-section" hidden>
+          <h2 class="panel-title" data-i18n="buyer.details_page.other_listings">Other Active Listings for This Vegetable</h2>
+          <div class="records-list" id="other-listings-list"></div>
+        </section>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+</body>
+</html>

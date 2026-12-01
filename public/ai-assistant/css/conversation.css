@@ -1,0 +1,269 @@
+/* Shared Ask AI FAB + Responsive Conversational Assistant Panel */
+
+.ask-ai-fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  padding: 0.65rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--white);
+  background: linear-gradient(135deg, var(--action-top), var(--primary));
+  color: var(--white);
+  font: inherit;
+  font-weight: 750;
+  box-shadow: 0 6px 20px rgb(9 45 115 / 28%);
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .ask-ai-fab {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+}
+
+.ask-ai-fab:hover,
+.ask-ai-fab:focus-visible {
+  background: var(--focus);
+}
+
+.ask-ai-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(9 45 115 / 42%);
+  z-index: 65;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.ask-ai-backdrop[hidden] {
+  display: none;
+}
+
+.ask-ai-drawer {
+  width: 100%;
+  max-height: 86svh;
+  background: var(--white);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: var(--shadow-frame);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .ask-ai-drawer {
+    width: min(100%, 27.5rem);
+    height: 100svh;
+    max-height: 100svh;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
+  }
+}
+
+.ask-ai-header {
+  background: linear-gradient(135deg, var(--action-top), var(--primary));
+  color: var(--white);
+  padding: var(--s3) var(--s4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.ask-ai-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.ask-ai-title-wrap h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--white);
+}
+
+.ask-ai-meta {
+  font-size: 0.78rem;
+  color: rgb(255 255 255 / 90%);
+  overflow-wrap: anywhere;
+}
+
+.ask-ai-close {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 35%);
+  background: rgb(255 255 255 / 14%);
+  color: var(--white);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ask-ai-toolbar {
+  padding: var(--s2) var(--s4);
+  background: var(--light-blue);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: 0.82rem;
+}
+
+.ask-ai-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.ask-ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s3) var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  background: var(--surface);
+}
+
+.ask-ai-bubble {
+  max-width: 92%;
+  padding: var(--s3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: var(--s2);
+  font-size: 0.9375rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+
+.ask-ai-bubble-user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.ask-ai-bubble-assistant {
+  align-self: flex-start;
+  background: var(--white);
+  color: var(--text);
+}
+
+.ask-ai-bubble-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.ask-ai-suggestions {
+  padding: var(--s2) var(--s4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.ask-ai-chip {
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--control-border);
+  background: var(--light-blue);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ask-ai-status-bar {
+  padding: 0.4rem var(--s4);
+  background: var(--sky);
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.ask-ai-status-bar[hidden] {
+  display: none;
+}
+
+.ask-ai-composer {
+  padding: var(--s3) var(--s4) max(var(--s3), env(safe-area-inset-bottom));
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: var(--s2);
+}
+
+.ask-ai-input-row {
+  display: flex;
+  gap: var(--s2);
+  align-items: stretch;
+}
+
+.ask-ai-input-row .field-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.ask-ai-btn-compact {
+  min-height: var(--touch);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.ask-ai-rec-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--danger);
+  margin-inline-end: 0.35rem;
+}
+
+.ask-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.ask-ai-action-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--sky);
+  border: 1px solid var(--control-border);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ask-ai-action-link:hover,
+.ask-ai-action-link:focus-visible {
+  background: var(--light-blue);
+  text-decoration: underline;
+}

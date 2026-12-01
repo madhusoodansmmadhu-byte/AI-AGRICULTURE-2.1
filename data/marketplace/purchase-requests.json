@@ -1,0 +1,62 @@
+[
+  {
+    "requirementId": "REQ001",
+    "buyerId": "BUY001",
+    "vegetableId": "tomato",
+    "requiredQuantityKg": 200,
+    "minExpectedPrice": 40,
+    "maxExpectedPrice": 62,
+    "location": "Shivamogga, Karnataka",
+    "status": "open",
+    "createdAt": "2024-11-30T06:00:00.000Z",
+    "demo": true
+  },
+  {
+    "requirementId": "REQ002",
+    "buyerId": "BUY002",
+    "vegetableId": "onion",
+    "requiredQuantityKg": 150,
+    "minExpectedPrice": 35,
+    "maxExpectedPrice": 48,
+    "location": "Davanagere, Karnataka",
+    "status": "open",
+    "createdAt": "2024-11-29T10:30:00.000Z",
+    "demo": true
+  },
+  {
+    "requirementId": "REQ003",
+    "buyerId": "BUY003",
+    "vegetableId": "potato",
+    "requiredQuantityKg": 500,
+    "minExpectedPrice": 20,
+    "maxExpectedPrice": 34,
+    "location": "Chitradurga, Karnataka",
+    "status": "open",
+    "createdAt": "2024-11-28T14:15:00.000Z",
+    "demo": true
+  },
+  {
+    "requirementId": "REQ004",
+    "buyerId": "BUY001",
+    "vegetableId": "carrot",
+    "requiredQuantityKg": 120,
+    "minExpectedPrice": 32,
+    "maxExpectedPrice": 46,
+    "location": "Shivamogga, Karnataka",
+    "status": "open",
+    "createdAt": "2024-11-27T09:00:00.000Z",
+    "demo": true
+  },
+  {
+    "requirementId": "REQ005",
+    "buyerId": "BUY002",
+    "vegetableId": "green-chilli",
+    "requiredQuantityKg": 80,
+    "minExpectedPrice": 45,
+    "maxExpectedPrice": 68,
+    "location": "Davanagere, Karnataka",
+    "status": "open",
+    "createdAt": "2024-11-26T11:20:00.000Z",
+    "demo": true
+  }
+]

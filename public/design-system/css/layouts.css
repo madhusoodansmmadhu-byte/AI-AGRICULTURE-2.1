@@ -1,0 +1,49 @@
+.app-layout {
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(.5rem, 2.4vw, 2rem) var(--s4);
+}
+.app-frame {
+  width: min(100%, var(--container));
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-frame);
+  background: url("../assets/images/waves.svg") center top / 100% clamp(4rem, 9vw, 7rem) no-repeat,
+              linear-gradient(var(--white), var(--surface));
+  box-shadow: var(--shadow-frame);
+  overflow: clip;
+}
+.frame-narrow { max-inline-size: var(--container-narrow); }
+.brand-header, .page-main, .assistant-slot { padding-inline: var(--gutter); }
+.page-main { width: 100%; margin-inline: auto; }
+.heading-block { text-align: center; margin-block-end: var(--s5); }
+.language-main { max-inline-size: 33.5rem; }
+.language-list { display: grid; gap: var(--s3); }
+.portal-grid { display: grid; gap: var(--s5); }
+.assistant-slot { margin-block-start: var(--s5); padding-bottom: var(--s3); }
+.landscape {
+  height: clamp(3.75rem, 8vw, 6.75rem);
+  position: relative;
+  margin-top: auto;
+  background: var(--light-blue) url("../assets/images/farmland.svg") center 53% / cover no-repeat;
+}
+.landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--s4);
+  background: linear-gradient(var(--surface), transparent);
+}
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/images/field-edge.svg") center bottom / 100% 32% no-repeat;
+}
+.entry-main { max-inline-size: 39rem; }

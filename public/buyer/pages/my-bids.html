@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Bids | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/my-bids.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="my-bids" data-locale-namespace="buyer" data-title-key="buyer.bids.title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="buyer.bids.title">My Bids</h1>
+            <p class="portal-page-subtitle" data-i18n="buyer.bids.subtitle">Track live status of your submitted offers</p>
+          </div>
+          <a class="button button-primary" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.services.browse_title">Browse Vegetables</a>
+        </div>
+
+        <div class="segmented-tabs" role="group" aria-label="Filter bids by status">
+          <button type="button" class="tab-btn" data-status="all" aria-pressed="true" data-i18n="buyer.bids.tab_all">All</button>
+          <button type="button" class="tab-btn" data-status="pending" aria-pressed="false" data-i18n="buyer.bids.tab_pending">Pending</button>
+          <button type="button" class="tab-btn" data-status="accepted" aria-pressed="false" data-i18n="buyer.bids.tab_accepted">Accepted</button>
+          <button type="button" class="tab-btn" data-status="rejected" aria-pressed="false" data-i18n="buyer.bids.tab_rejected">Rejected</button>
+        </div>
+
+        <div class="notice notice-error" id="my-bids-error" role="alert" hidden></div>
+        <div class="records-list" id="my-bids-container"></div>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+</body>
+</html>

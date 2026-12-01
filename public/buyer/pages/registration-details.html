@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buyer Registration Details | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-auth.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/authentication.js"></script>
+</head>
+<body data-portal="buyer" data-page="registration-details" data-locale-namespace="buyer" data-title-key="buyer.details.title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main" tabindex="-1">
+        <article class="card auth-card">
+          <div class="auth-header">
+            <span class="status-pill status-pill-success" data-i18n="buyer.details.verified_badge">Demo OTP Verified</span>
+            <h1 data-i18n="buyer.details.title">Complete Location &amp; Review</h1>
+            <p class="page-description" data-i18n="buyer.details.description">Enter your location details, review your summary, and save your buyer account.</p>
+          </div>
+          <div class="summary-list">
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="buyer.details.verified_mobile_label">Verified Demo Mobile</span>
+              <span class="summary-value" id="verified-mobile-display">******</span>
+            </div>
+          </div>
+          <form class="auth-form" id="buyer-details-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="buyer-name" data-i18n="buyer.details.name_label">Full Name</label>
+              <input class="field-control" id="buyer-name" name="fullName" type="text" required data-voice-key="registration.enter_name" aria-describedby="error-fullName">
+              <p class="field-error" id="error-fullName" role="alert" hidden></p>
+            </div>
+            <div class="form-grid-two">
+              <div class="field">
+                <label class="field-label" for="buyer-state" data-i18n="buyer.details.state_label">State</label>
+                <input class="field-control" id="buyer-state" name="state" type="text" value="Karnataka" required data-voice-key="registration.enter_state" aria-describedby="error-state">
+                <p class="field-error" id="error-state" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="buyer-district" data-i18n="buyer.details.district_label">District</label>
+                <input class="field-control" id="buyer-district" name="district" type="text" required data-voice-key="registration.enter_district" aria-describedby="error-district">
+                <p class="field-error" id="error-district" role="alert" hidden></p>
+              </div>
+            </div>
+            <div class="form-grid-two">
+              <div class="field">
+                <label class="field-label" for="buyer-taluk" data-i18n="buyer.details.taluk_label">Taluk</label>
+                <input class="field-control" id="buyer-taluk" name="taluk" type="text" required data-voice-key="registration.enter_taluk" aria-describedby="error-taluk">
+                <p class="field-error" id="error-taluk" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="buyer-village" data-i18n="buyer.details.village_label">Village / Town / City</label>
+                <input class="field-control" id="buyer-village" name="village" type="text" required data-voice-key="registration.enter_village" aria-describedby="error-village">
+                <p class="field-error" id="error-village" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="summary-list" id="review-summary-card" hidden>
+              <div class="summary-row">
+                <span class="summary-label" data-i18n="buyer.details.name_label">Full Name</span>
+                <span class="summary-value" id="rev-name">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label" data-i18n="buyer.details.verified_mobile_label">Verified Demo Mobile</span>
+                <span class="summary-value" id="rev-mobile">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label" data-i18n="buyer.profile.location_label">Location</span>
+                <span class="summary-value" id="rev-location">—</span>
+              </div>
+            </div>
+
+            <div class="notice notice-error" id="registration-status" role="alert" hidden></div>
+            <div class="auth-actions">
+              <button class="button button-outline" type="button" id="review-details-btn">
+                <span data-i18n="buyer.details.review_btn">Review Details</span>
+              </button>
+              <button class="button button-primary" type="submit" id="registration-submit">
+                <span data-i18n="buyer.details.submit_btn">Complete Registration</span>
+                <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#check"></use></svg>
+              </button>
+            </div>
+          </form>
+        </article>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

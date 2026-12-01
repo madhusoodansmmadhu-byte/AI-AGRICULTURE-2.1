@@ -1,0 +1,183 @@
+.auth-card {
+  padding: var(--s5);
+  display: grid;
+  gap: var(--s4);
+}
+
+.auth-header {
+  display: grid;
+  gap: var(--s2);
+  text-align: center;
+  justify-items: center;
+}
+
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s3);
+  border-radius: var(--radius-pill);
+  background: var(--sky);
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.auth-icon-circle {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--light-blue);
+  color: var(--primary);
+}
+
+.auth-icon-circle .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.method-list {
+  display: grid;
+  gap: var(--s3);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.auth-form {
+  display: grid;
+  gap: var(--s4);
+}
+
+.auth-actions {
+  display: grid;
+  gap: var(--s3);
+}
+
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-control);
+  background: var(--light-blue);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 0.9375rem;
+}
+
+.demo-notice .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+.form-grid-two {
+  display: grid;
+  gap: var(--s3);
+}
+
+@media (min-width: 600px) {
+  .form-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.summary-list {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: 0.9375rem;
+}
+
+.summary-label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.summary-value {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status-pill-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-pill-demo {
+  background: var(--sky);
+  color: var(--navy);
+}
+
+.field-control {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0.55rem var(--s3);
+  border: 1.5px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+
+.field-label {
+  display: block;
+  font-weight: 650;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+.field-error {
+  color: var(--danger-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.inline-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: stretch;
+}
+
+.inline-input-row .field-control {
+  flex: 1 1 11rem;
+}
+
+.aadhaar-card-mock {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px dashed var(--control-border);
+  color: var(--navy);
+  font-size: 0.9rem;
+}

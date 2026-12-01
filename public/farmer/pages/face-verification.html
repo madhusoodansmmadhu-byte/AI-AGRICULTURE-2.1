@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Camera Verification | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/farmer/css/authentication.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/farmer/js/face-verification.js"></script>
+</head>
+<body data-portal="farmer" data-page="face-verification" data-locale-namespace="farmer" data-title-key="farmer.face.title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame frame-narrow">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main" tabindex="-1">
+        <article class="card auth-card">
+          <div class="auth-header">
+            <span class="auth-badge" data-i18n="farmer.face.simulated_badge">Simulated Demo Camera Verification</span>
+            <h1 data-i18n="farmer.face.title">Face Verification</h1>
+            <p class="page-description" data-i18n="farmer.face.description">Look at the camera and keep one face inside the frame.</p>
+          </div>
+          <div class="demo-notice" role="note">
+            <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#info"></use></svg>
+            <span data-i18n="farmer.face.demo_notice">Camera detects face presence locally. Identity verification is simulated for demo purposes.</span>
+          </div>
+          <div class="camera-stage">
+            <video class="camera-video" id="camera-video" autoplay playsinline muted></video>
+            <canvas class="camera-overlay" id="camera-overlay" aria-hidden="true"></canvas>
+            <div class="camera-frame-guides" id="camera-guides" aria-hidden="true"></div>
+          </div>
+          <div class="notice" id="camera-status" role="status" data-i18n="farmer.face.status_idle">Press Start Camera to begin face detection.</div>
+          <ul class="camera-checklist">
+            <li><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#check"></use></svg><span data-i18n="farmer.face.tip_lighting">Good lighting</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#check"></use></svg><span data-i18n="farmer.face.tip_visible">One face clearly visible</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#check"></use></svg><span data-i18n="farmer.face.tip_clear">No mask or dark glasses</span></li>
+          </ul>
+          <div class="auth-actions">
+            <button class="button button-secondary" type="button" id="camera-start-btn">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#camera"></use></svg>
+              <span data-i18n="farmer.face.start_camera">Start Camera</span>
+            </button>
+            <button class="button button-primary" type="button" id="face-verify-btn" disabled>
+              <span data-i18n="farmer.face.complete_demo">Complete Demo Verification</span>
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#arrow"></use></svg>
+            </button>
+            <a class="button button-outline" href="/farmer/pages/register.html" id="face-back-btn">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#back"></use></svg>
+              <span data-i18n="nav.back_method">Back to verification method</span>
+            </a>
+          </div>
+        </article>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

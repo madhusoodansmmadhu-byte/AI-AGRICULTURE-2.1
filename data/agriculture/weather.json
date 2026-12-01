@@ -1,0 +1,15 @@
+{
+  "location": "Shivamogga, Karnataka",
+  "temperatureC": 28,
+  "conditionKey": "partly_cloudy",
+  "conditionLabel": {
+    "en": "Partly cloudy",
+    "kn": "ಭಾಗಶಃ ಮೋಡ",
+    "hi": "आंशिक बादल"
+  },
+  "humidityPct": 65,
+  "rainProbabilityPct": 20,
+  "source": "Synthetic Demo Weather Data",
+  "updatedAt": "2024-11-30T08:00:00.000Z",
+  "demo": true
+}

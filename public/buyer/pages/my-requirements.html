@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Requirements | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/my-requirements.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="my-requirements" data-locale-namespace="buyer" data-title-key="buyer.requirements.title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="buyer.requirements.title">My Requirements</h1>
+            <p class="portal-page-subtitle" data-i18n="buyer.requirements.subtitle">Manage your vegetable purchase requests and review farmer responses</p>
+          </div>
+          <a class="button button-primary" href="/buyer/pages/create-requirement.html" data-i18n="buyer.requirements.create_btn">Publish Requirement</a>
+        </div>
+
+        <div class="segmented-tabs" role="group" aria-label="Filter requirements">
+          <button type="button" class="tab-btn" data-filter="all" aria-pressed="true" data-i18n="buyer.requirements.tab_all">All Requirements</button>
+          <button type="button" class="tab-btn" data-filter="active" aria-pressed="false" data-i18n="buyer.requirements.tab_active">Active Requirements</button>
+          <button type="button" class="tab-btn" data-filter="closed" aria-pressed="false" data-i18n="buyer.requirements.tab_closed">Closed Requirements</button>
+          <button type="button" class="tab-btn" data-filter="responses" aria-pressed="false" data-i18n="buyer.requirements.tab_responses">Received Farmer Responses</button>
+        </div>
+
+        <div class="notice" id="req-feedback" hidden></div>
+        <div class="records-list" id="requirements-container"></div>
+      </main>
+
+      <div class="modal-backdrop" id="edit-req-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-req-title">
+          <div class="panel-header">
+            <h2 class="panel-title" id="edit-req-title" data-i18n="buyer.requirements.edit_title">Edit Requirement</h2>
+            <button type="button" class="topbar-icon-btn" id="close-edit-req-modal" aria-label="Close">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#close"></use></svg>
+            </button>
+          </div>
+          <form id="edit-req-form" class="records-list" novalidate>
+            <div>
+              <label class="field-label" for="edit-req-qty" data-i18n="buyer.requirements.qty_label">Required Quantity (kg)</label>
+              <input class="field-control" id="edit-req-qty" type="number" min="1" step="0.5" required>
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="edit-req-min" data-i18n="buyer.requirements.min_price_label">Min Expected Price (₹/kg)</label>
+                <input class="field-control" id="edit-req-min" type="number" min="1" step="0.5" required>
+              </div>
+              <div>
+                <label class="field-label" for="edit-req-max" data-i18n="buyer.requirements.max_price_label">Max Expected Price (₹/kg)</label>
+                <input class="field-control" id="edit-req-max" type="number" min="1" step="0.5" required>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="edit-req-location" data-i18n="buyer.requirements.location_label">Required Location</label>
+              <input class="field-control" id="edit-req-location" type="text" maxlength="120" required>
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="edit-req-grade" data-i18n="buyer.requirements.grade_label">Preferred Quality (Optional)</label>
+                <select class="field-control" id="edit-req-grade">
+                  <option value="" data-i18n="buyer.requirements.any_grade">Any Grade</option>
+                  <option value="Grade A">Grade A</option>
+                  <option value="Grade B">Grade B</option>
+                  <option value="Grade C">Grade C</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="edit-req-date" data-i18n="buyer.requirements.delivery_date_label">Required Delivery Date (Optional)</label>
+                <input class="field-control" id="edit-req-date" type="date">
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="edit-req-note" data-i18n="buyer.requirements.note_label">Short Note (Optional)</label>
+              <input class="field-control" id="edit-req-note" type="text" maxlength="240">
+            </div>
+            <div class="notice notice-error" id="edit-req-error" role="alert" hidden></div>
+            <div class="record-actions">
+              <button type="submit" class="button button-primary" id="save-edit-req-btn" data-i18n="buyer.common.save_changes">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+</body>
+</html>

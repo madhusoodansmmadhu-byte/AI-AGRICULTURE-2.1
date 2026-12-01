@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Welcome to AI Agriculture | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+</head>
+<body data-portal="common" data-page="portal-selection" data-title-key="portal.title">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="app-layout">
+    <div class="app-frame">
+      <header class="brand-header" data-brand-header>
+        <nav class="brand-tools"></nav>
+        <div class="brand-lockup">
+          <img src="/design-system/assets/logo/leaf.svg" class="brand-logo" width="72" height="52" alt="">
+          <span class="brand-name" data-i18n="app.name">AI Agriculture</span>
+        </div>
+        <p class="brand-subtitle" data-i18n="app.subtitle">Connecting Farmers, Buyers and Technology</p>
+      </header>
+      <main id="main-content" class="page-main" tabindex="-1">
+        <div class="heading-block">
+          <h1 data-i18n="portal.title">Welcome to AI Agriculture</h1>
+          <p class="page-description" data-i18n="portal.description">Choose the portal that best describes you.</p>
+        </div>
+        <div class="portal-grid">
+          <article class="card portal-card">
+            <img class="card-image" src="/design-system/assets/images/farmer.svg" width="700" height="280" alt="">
+            <div class="portal-body">
+              <span class="portal-emblem emblem-leaf" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#sprout"></use></svg></span>
+              <h2 data-i18n="farmer.title">Farmer Portal</h2>
+              <p data-i18n="farmer.description">Sell vegetables, check market prices and review bids from buyers.</p>
+              <a class="button button-primary" data-route="farmer" href="/farmer/"><span data-i18n="farmer.enter">Enter Farmer Portal</span><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#arrow"></use></svg></a>
+            </div>
+          </article>
+          <article class="card portal-card">
+            <img class="card-image" src="/design-system/assets/images/buyer.svg" width="700" height="280" alt="">
+            <div class="portal-body">
+              <span class="portal-emblem" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#cart"></use></svg></span>
+              <h2 data-i18n="buyer.title">Buyer Portal</h2>
+              <p data-i18n="buyer.description">Browse vegetables, compare prices, place bids and buy directly from farmers.</p>
+              <a class="button button-primary" data-route="buyer" href="/buyer/"><span data-i18n="buyer.enter">Enter Buyer Portal</span><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#arrow"></use></svg></a>
+            </div>
+          </article>
+        </div>
+      </main>
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+      <div class="landscape" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>

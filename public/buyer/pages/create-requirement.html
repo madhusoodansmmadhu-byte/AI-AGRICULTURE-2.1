@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Publish Requirement | AI Agriculture</title>
+  <link rel="icon" href="/design-system/assets/logo/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design-system/css/design-system.css">
+  <link rel="stylesheet" href="/ai-assistant/css/assistant.css">
+  <link rel="stylesheet" href="/buyer/css/buyer-portal.css">
+  <script type="module" src="/design-system/js/ui.js"></script>
+  <script type="module" src="/ai-assistant/assistant.js"></script>
+  <script type="module" src="/buyer/js/create-requirement.js"></script>
+</head>
+<body class="buyer-shell" data-portal="buyer" data-page="create-requirement" data-locale-namespace="buyer" data-title-key="buyer.requirements.create_title" data-auth-required="buyer">
+  <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+  <div class="buyer-layout">
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <div class="buyer-main-column">
+      <header class="portal-topbar" id="buyer-topbar"></header>
+
+      <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="portal-page-header">
+          <div>
+            <h1 class="portal-page-title" data-i18n="buyer.requirements.create_title">Publish Purchase Requirement</h1>
+            <p class="portal-page-subtitle" data-i18n="buyer.requirements.create_subtitle">Share what produce you need so farmers can respond with matching listings</p>
+          </div>
+          <a class="button button-outline" href="/buyer/pages/my-requirements.html" data-i18n="buyer.requirements.back_list">Back to My Requirements</a>
+        </div>
+
+        <section class="panel-card">
+          <form id="create-req-form" class="records-list" novalidate>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="req-veg" data-i18n="buyer.requirements.veg_label">Vegetable Type</label>
+                <select class="field-control" id="req-veg" required data-voice-key="buyer.requirements.select_veg_voice"></select>
+              </div>
+              <div>
+                <label class="field-label" for="req-qty" data-i18n="buyer.requirements.qty_label">Required Quantity (kg)</label>
+                <input class="field-control" id="req-qty" type="number" min="1" step="0.5" placeholder="200" required data-voice-key="buyer.requirements.enter_qty_price_voice">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="req-min-price" data-i18n="buyer.requirements.min_price_label">Minimum Expected Price (₹/kg)</label>
+                <input class="field-control" id="req-min-price" type="number" min="1" step="0.5" placeholder="40" required data-voice-key="buyer.requirements.enter_qty_price_voice">
+              </div>
+              <div>
+                <label class="field-label" for="req-max-price" data-i18n="buyer.requirements.max_price_label">Maximum Expected Price (₹/kg)</label>
+                <input class="field-control" id="req-max-price" type="number" min="1" step="0.5" placeholder="60" required data-voice-key="buyer.requirements.enter_qty_price_voice">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="req-location" data-i18n="buyer.requirements.location_label">Required Location</label>
+                <input class="field-control" id="req-location" type="text" maxlength="120" required data-voice-key="registration.enter_district">
+              </div>
+              <div>
+                <label class="field-label" for="req-grade" data-i18n="buyer.requirements.grade_label">Preferred Quality Grade (Optional)</label>
+                <select class="field-control" id="req-grade">
+                  <option value="" data-i18n="buyer.requirements.any_grade">Any Grade</option>
+                  <option value="Grade A">Grade A</option>
+                  <option value="Grade B">Grade B</option>
+                  <option value="Grade C">Grade C</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="req-date" data-i18n="buyer.requirements.delivery_date_label">Required Delivery Date (Optional)</label>
+                <input class="field-control" id="req-date" type="date">
+              </div>
+              <div>
+                <label class="field-label" for="req-note" data-i18n="buyer.requirements.note_label">Short Note (Optional)</label>
+                <input class="field-control" id="req-note" type="text" maxlength="240">
+              </div>
+            </div>
+
+            <div class="notice notice-error" id="create-req-error" role="alert" hidden></div>
+            <div class="notice notice-success" id="create-req-success" role="status" hidden></div>
+
+            <div class="record-actions">
+              <button type="submit" class="button button-primary" id="publish-req-btn" data-i18n="buyer.requirements.publish_btn">Publish Requirement</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <aside class="assistant-slot">
+        <section class="assistant-panel" data-assistant></section>
+      </aside>
+
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+    </div>
+  </div>
+</body>
+</html>

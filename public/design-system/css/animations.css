@@ -1,0 +1,7 @@
+.button, .icon-button, .language-choice, .portal-card { transition: background-color var(--motion), border-color var(--motion), box-shadow var(--motion), transform var(--motion); }
+@media (hover: hover) { .portal-card:hover { box-shadow: var(--shadow-frame); } }
+@keyframes appear { from { opacity: .55; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.page-main, .assistant-tools:not([hidden]) { animation: appear 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

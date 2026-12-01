@@ -1,0 +1,18 @@
+[
+  {
+    "bidId": "BID-MX44RMVP-F915B8",
+    "buyerId": "BUY004",
+    "listingId": "LST-MX3ZSWB4-56A043",
+    "farmerId": "F002",
+    "requestedQuantityKg": 341,
+    "offerPricePerKg": 88,
+    "totalOfferValue": 30008,
+    "status": "pending",
+    "eligible": true,
+    "validationIssue": null,
+    "clientRequestId": "2bb9170e-20d4-4286-967f-c808d985c4e4",
+    "createdAt": "2026-12-01T03:21:39.733Z",
+    "updatedAt": "2026-12-01T03:21:39.733Z",
+    "demo": true
+  }
+]
