@@ -1,4 +1,5 @@
-import { BuyerApi, formatINR, startPortalPolling, t, vegName } from './buyer-api.js';
+import { listingCard } from './listing-card.js';
+import { BuyerApi, formatINR, localizedApiError, startPortalPolling, t, vegName } from './buyer-api.js';
 import { initBuyerPortalShell, refreshBuyerNotificationBadge } from './portal-shell.js';
 
 function renderDashboard(summary) {
@@ -35,50 +36,26 @@ function renderDashboard(summary) {
     return;
   }
 
-  for (const item of listings) {
-    const card = document.createElement('article');
-    card.className = 'record-card record-card-nested';
-
-    const header = document.createElement('div');
-    header.className = 'record-header';
-    const left = document.createElement('div');
-    left.className = 'record-title-wrap';
-    const img = document.createElement('img');
-    img.className = 'veg-thumb-md';
-    img.src = item.vegetable?.image || '/farmer/assets/vegetables/tomato.svg';
-    img.alt = '';
-    const info = document.createElement('div');
-    const title = document.createElement('h3');
-    title.className = 'panel-title';
-    title.textContent = vegName(item.vegetable) || item.vegetableId;
-    const sub = document.createElement('div');
-    sub.className = 'supporting';
-    sub.textContent = `${t('buyer.browse.by_farmer', { name: item.farmer?.publicName || item.farmerId })} (${item.farmerId}) · ${item.availableQuantityKg} kg`;
-    info.append(title, sub);
-    left.append(img, info);
-
-    const price = document.createElement('span');
-    price.className = 'price-highlight';
-    price.textContent = `${formatINR(item.minPricePerKg)} – ${formatINR(item.maxPricePerKg)}/kg`;
-
-    header.append(left, price);
-
-    const actions = document.createElement('div');
-    actions.className = 'record-actions';
-    const viewBtn = document.createElement('a');
-    viewBtn.className = 'button button-primary';
-    viewBtn.href = `/buyer/pages/vegetable-details.html?listingId=${encodeURIComponent(item.listingId)}`;
-    viewBtn.textContent = t('buyer.browse.view_and_bid', {}, 'View & Bid');
-    actions.append(viewBtn);
-
-    card.append(header, actions);
-    grid.append(card);
-  }
+  grid.append(...listings.map(listingCard));
 }
 
 async function initDashboard() {
   const buyer = await initBuyerPortalShell({ activeNav: 'home' });
   if (!buyer) return;
+
+  void BuyerApi.vegetables().then(({ vegetables }) => {
+    const categories = document.getElementById('dashboard-categories');
+    for (const veg of vegetables) {
+      const link = document.createElement('a');
+      link.className = 'tab-btn';
+      link.href = '/buyer/pages/browse-vegetables.html?veg=' + encodeURIComponent(veg.vegetableId);
+      const image = document.createElement('img');
+      image.src = veg.image;
+      image.alt = '';
+      link.append(image, document.createTextNode(vegName(veg)));
+      categories.append(link);
+    }
+  }).catch(() => { document.getElementById('dashboard-categories').hidden = true; });
 
   async function load() {
     const summary = await BuyerApi.dashboard();
@@ -88,7 +65,10 @@ async function initDashboard() {
 
   try {
     await load();
-  } catch {
+  } catch (error) {
+    const notice = document.getElementById('dashboard-error');
+    notice.textContent = localizedApiError(error.code);
+    notice.hidden = false;
     return;
   }
 

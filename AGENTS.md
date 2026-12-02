@@ -20,10 +20,10 @@ Confirm the requested module, its approved requirements, the relevant mockup and
 - Serve assets only from `public/`. Keep backend modules in `backend/`, private datasets in `data/`, and documentation and design references outside the public root.
 - Common entry pages belong in `public/index.html` and `public/common/`. Keep Farmer and Buyer HTML, role-specific scripts, styles and assets under `public/farmer/` and `public/buyer/` respectively. Introduce role-specific files when functionality needs them.
 - Every HTML page loads `/design-system/css/design-system.css`, `/design-system/js/ui.js`, `/ai-assistant/css/assistant.css`, and `/ai-assistant/assistant.js`. Declare `data-portal` and `data-page` on the body. Both portals use the same visual tokens, components, language manager and assistant.
-- Keep the blue-and-white palette, green leaf branding, accessible controls, and rural-friendly multilingual layout across all modules. Use local assets. Review translated text at 320px and wider, including keyboard focus and the assistant.
+- Use the AgriOrganic UI 2.0 palette, green leaf branding, accessible controls, and rural-friendly multilingual layout across all modules. Use local assets. Review translated text at 320px and wider, including keyboard focus and the assistant.
 - Preserve installed dependencies and working code. Keep the lockfile, environment, ignore rules, models and WASM intact. Explain any genuinely required new package or stack change and obtain prior approval. Configure optional services only in a stage that requires them.
 
-## Approved references
+## Historical layout and workflow references
 
 - `design-references/AI Agriculture Portal Selection UI-1.png` — common language and portal selection.
 - `design-references/Farmer Portal Authentication Flow Mockup-2.png` — Farmer authentication.

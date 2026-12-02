@@ -3,11 +3,12 @@
 This document captures the combined requirements for the complete Farmer Portal (Stages 6–14F), combining `design-references/AI Agriculture Farmer Portal Dashboard-3.png`, the common portal & authentication mockups, and the project specifications.
 
 ## 1. Visual Authority & Navigation
-- **Primary visual authority:** `design-references/AI Agriculture Farmer Portal Dashboard-3.png` (9 mobile screens).
-- **Branding consistency:** `design-references/AI Agriculture Portal Selection UI-1.png` (blue-and-white surfaces, green leaf emblem, dark navy headings).
+- Use [AgriOrganic UI 2.0](UI-DESIGN-SYSTEM.md) for visual standards. The nine Farmer dashboard mockup screens remain historical workflow references.
+- Use the green leaf emblem, olive actions, warm cream surfaces and shared sage guidance.
 - **Authentication:** Stage 5 demo authentication (`Demo Aadhaar + Camera`, `Demo Aadhaar + Simulated OTP`, persistent `agri_farmer_session` cookie) is preserved without alteration.
 - **Navigation:**
-  - Mobile & tablet: blue gradient topbar (menu drawer toggle, brand, notification bell with unread count, profile icon) + 5-tab bottom navigation (`Home`, `Sell`, `Bids`, `History`, `Profile`).
+  - Mobile & tablet: white topbar (menu drawer toggle, brand, notification bell with unread count, profile icon) + 5-tab bottom navigation (`Home`, `Sell`, `Bids`, `Wallet`, `Profile`).
+  - Transaction History remains available from the dashboard and menu.
   - Desktop (`>= 1024px`): persistent sidebar covering all Farmer Portal destinations + language change + logout.
 
 ## 2. Functional Modules

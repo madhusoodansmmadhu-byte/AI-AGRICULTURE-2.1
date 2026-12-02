@@ -29,7 +29,15 @@ export function renderHeader(context, selected) {
     'otp-verification': ['farmerRegister', 'nav.back_method'],
     'registration-details': ['farmerRegister', 'nav.back_method'],
   };
-  const backTarget = backRouteMap[context.page];
+  const buyerSteps = {
+    register: ['buyer', 'nav.back_buyer'],
+    login: ['buyer', 'nav.back_buyer'],
+    'aadhaar-verification': ['buyerRegister', 'buyer.common.back'],
+    'mobile-verification': ['buyerIdentity', 'buyer.common.back'],
+    'otp-verification': ['buyerMobile', 'buyer.common.back'],
+    'registration-details': ['buyerRegister', 'buyer.common.back'],
+  };
+  const backTarget = (context.portal === 'buyer' && buyerSteps[context.page]) || backRouteMap[context.page];
   if ((selected || !choosing) && (backTarget || (!choosing && context.page !== 'dashboard' && context.page !== 'registration-success'))) {
     const [routeKey, labelKey] = backTarget ?? ['portals', 'nav.portals'];
     const back = document.createElement('a');
@@ -67,4 +75,41 @@ export function renderLanguageChoices(selected) {
   }
   const prompt = document.querySelector('[data-native-prompt]');
   if (prompt) prompt.hidden = Boolean(selected);
+}
+
+// Cycle keyboard focus inside the currently open drawer or dialog.
+export function containTab(event, region) {
+  if (event.key !== 'Tab') return;
+  const controls = [...region.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]')]
+    .filter(element => element.getClientRects().length);
+  if (!controls.length) return;
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+export function bindPageDialogs() {
+  for (const dialog of document.querySelectorAll('.modal-backdrop')) {
+    const dismiss = dialog.querySelector('[data-dialog-close]');
+    if (!dismiss) continue;
+    let opener;
+    new MutationObserver(() => {
+      if (dialog.hidden) {
+        if (opener?.isConnected) opener.focus();
+      } else {
+        opener = document.activeElement;
+        dismiss.focus();
+      }
+    }).observe(dialog, { attributes: true, attributeFilter: ['hidden'] });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') dismiss.click();
+      else containTab(event, dialog);
+    });
+  }
 }

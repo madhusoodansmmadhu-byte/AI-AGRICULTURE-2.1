@@ -1,3 +1,4 @@
+import { currentLanguage } from '/ai-assistant/voice/language-manager.js';
 import { Assistant } from '/ai-assistant/assistant.js';
 import {
   formatWalletDate,
@@ -23,7 +24,7 @@ function eventBadgeMeta(eventType) {
     case 'funds_reserved':
       return { cls: 'badge badge-warning', amountCls: 'wallet-amount-reserved', sign: '', key: 'wallet.evt_reserved', fallback: 'Funds Reserved (Pending Bid)' };
     case 'reservation_released':
-      return { cls: 'badge badge-demo', amountCls: 'wallet-amount-positive', sign: '', key: 'wallet.evt_released', fallback: 'Reserved Funds Released' };
+      return { cls: 'badge badge-demo', amountCls: 'wallet-amount-released', sign: '', key: 'wallet.evt_released', fallback: 'Reserved Funds Released' };
     default:
       return { cls: 'badge badge-demo', amountCls: '', sign: '', key: eventType, fallback: eventType };
   }
@@ -127,7 +128,7 @@ export function initWalletPage({ role, initShell, refreshBadges }) {
       const details = document.createElement('div');
       details.className = 'record-meta-grid';
       const refs = [
-        [walletT('wallet.status_label', {}, 'Status'), entry.status],
+        [walletT('wallet.status_label', {}, 'Status'), walletT('wallet.status.' + entry.status, {}, entry.status)],
         [walletT('wallet.available_after', {}, 'Available After'), formatWalletINR(entry.availableAfterRupees)],
       ];
       if (entry.relatedTransactionId) {
@@ -198,7 +199,7 @@ export function initWalletPage({ role, initShell, refreshBadges }) {
 
       const info = document.createElement('div');
       const title = document.createElement('strong');
-      title.textContent = `${r.vegetable?.names?.en || r.vegetableId || r.listingId} · ${r.bidId}`;
+      title.textContent = `${r.vegetable?.names?.[currentLanguage()] || r.vegetable?.names?.en || r.vegetableId || r.listingId} · ${r.bidId}`;
       const sub = document.createElement('div');
       sub.className = 'supporting';
       sub.textContent = formatWalletDate(r.createdAt);
@@ -210,7 +211,7 @@ export function initWalletPage({ role, initShell, refreshBadges }) {
         : r.status === 'settled'
           ? 'badge badge-success'
           : 'badge badge-demo';
-      badge.textContent = `${r.status.toUpperCase()} · ${formatWalletINR(r.amountRupees)}`;
+      badge.textContent = `${walletT('wallet.status.' + r.status, {}, r.status)} · ${formatWalletINR(r.amountRupees)}`;
 
       header.append(info, badge);
       card.append(header);

@@ -32,7 +32,10 @@ export function playLocalAudio(instruction, { signal, rate, onStart }, manifest 
     audio.onplaying = () => {
       clearTimeout(timeout);
       timeout = setTimeout(() => finish('unavailable'), 90_000);
-      onStart?.();
+      onStart?.({
+        pause() { audio.pause(); clearTimeout(timeout); },
+        resume() { audio.play().catch(() => finish('blocked')); },
+      });
     };
     audio.onended = () => finish('ended');
     audio.onerror = () => finish('unavailable');

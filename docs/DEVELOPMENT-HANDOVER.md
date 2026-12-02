@@ -1,5 +1,28 @@
 # Development handover record
 
+## AgriOrganic UI 2.0 delivery log
+
+| Batch | Delivered scope | Verification | Next |
+| --- | --- | --- | --- |
+| UI-1 | 42-page stylesheet inventory, approved palette, type, focus and leaf mark | Baseline 39/39, Stage 4 passed | UI-2 |
+| UI-2 | Shared portal chrome, forms, responsive Wallet navigation and keyboard dialogs in both roles | Stage 4 and Buyer suites passed | UI-3 |
+| UI-3 | Language and portal pickers plus both eight-page entry and authentication flows, photo and registration progress | Farmer authentication and Buyer suites passed | UI-4 |
+| UI-4 | Farmer dashboard and harvest action, API-backed stats, selling, records, profile and notifications | Farmer Portal suite passed | UI-5 |
+| UI-5 | Buyer dashboard search and categories, shared listing cards, details, bid order summary and account pages | Buyer and Wallet suites passed | UI-6 |
+| UI-6 | Both market views, responsive price charts and scanner result and manual paths | Farmer market and Phase 8 suites passed. Trained classifier pending | UI-7 |
+| UI-7 | Voice strip and pause/resume controls, mobile dock, keyboard-contained chat sheet and desktop panel | Stage 4 and multilingual assistant suites passed with provider doubles | UI-8 |
+| UI-8 | Both wallet balance cards, reservations, recharge and withdrawal dialogs, ledger and localized dynamic text | Wallet suite passed | UI-9 |
+| UI-9 | Localized receipt preview, printable HTML and self-contained downloads. Invoice and report module absent | Wallet suite passed including receipt amount, ownership and disclaimer | UI-10 |
+| UI-10 | All-page responsive audit, keyboard and localization corrections, reusable auth styles, receipt and voice regressions, reports and screenshot evidence | 42/42 Node tests, 882 distinct Chrome layouts, both original browser checks, unchanged data hashes | Physical-device QA |
+
+### Continue here
+
+Run `npm.cmd start` from the project root. Start the next pass on a real phone with the Farmer camera and the guidance controls, then check the Buyer bid, wallet and Ask AI with touch, a screen reader and an on-screen keyboard. Repeat across Kannada, English and Hindi. Use disposable demo accounts for marketplace and wallet exercises. Record results in [development status](DEVELOPMENT-STATUS.md). The [testing record](UI-REDESIGN-TESTING.md) lists the remaining provider and device boundaries.
+
+The [implementation report](UI-REDESIGN-IMPLEMENTATION.md) contains the page inventory, modules, deliverable paths and representative screenshots. The original Phase 10 handover below remains a historical record.
+
+## Historical Phase 10 handover
+
 ## 1. Handover details
 
 - **Current development assistant:** Antigravity

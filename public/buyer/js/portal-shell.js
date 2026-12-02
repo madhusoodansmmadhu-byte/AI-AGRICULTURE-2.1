@@ -1,3 +1,4 @@
+import { icon as svgIcon, containTab } from '/design-system/js/components.js';
 import { Assistant } from '/ai-assistant/assistant.js';
 import { translatePage, useLanguage } from '/ai-assistant/voice/language-manager.js';
 import { BuyerAuthApi } from './auth-api.js';
@@ -19,20 +20,9 @@ const BOTTOM_ITEMS = [
   { id: 'home', href: '/buyer/pages/dashboard.html', icon: 'home', labelKey: 'buyer.nav.home' },
   { id: 'browse', href: '/buyer/pages/browse-vegetables.html', icon: 'cart', labelKey: 'buyer.nav.browse' },
   { id: 'bids', href: '/buyer/pages/my-bids.html', icon: 'gavel', labelKey: 'buyer.nav.bids' },
-  { id: 'history', href: '/buyer/pages/purchase-history.html', icon: 'history', labelKey: 'buyer.nav.history' },
+  { id: 'wallet', href: '/buyer/pages/wallet.html', icon: 'wallet', labelKey: 'nav.wallet_short' },
   { id: 'profile', href: '/buyer/pages/profile.html', icon: 'user', labelKey: 'buyer.nav.profile' },
 ];
-
-function svgIcon(name) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('class', 'icon');
-  svg.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(ns, 'use');
-  use.setAttribute('href', `/design-system/assets/icons/symbols.svg#${name}`);
-  svg.append(use);
-  return svg;
-}
 
 export async function performBuyerLogout() {
   try {
@@ -73,12 +63,18 @@ export async function initBuyerPortalShell({ activeNav = 'home', backHref = null
   const bottomNav = document.getElementById('buyer-bottom-nav');
 
   function closeDrawer() {
-    sidebar?.classList.remove('is-open');
+    if (!sidebar?.classList.contains('is-open')) return;
+    sidebar.classList.remove('is-open');
+    const trigger = topbar?.querySelector('.topbar-menu-btn');
+    trigger?.setAttribute('aria-expanded', 'false');
+    if (trigger?.offsetWidth) trigger.focus();
     if (backdrop) backdrop.hidden = true;
   }
 
   function openDrawer() {
     sidebar?.classList.add('is-open');
+    topbar?.querySelector('.topbar-menu-btn')?.setAttribute('aria-expanded', 'true');
+    sidebar?.querySelector('.drawer-close')?.focus();
     if (backdrop) backdrop.hidden = false;
   }
 
@@ -99,7 +95,13 @@ export async function initBuyerPortalShell({ activeNav = 'home', backHref = null
     bSub.dataset.i18n = 'buyer.dashboard.portal_subtitle';
     bSub.textContent = 'Buyer Portal';
     brandText.append(bTitle, bSub);
-    brand.append(logo, brandText);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'drawer-close';
+    close.dataset.i18nLabel = 'ai.close';
+    close.append(svgIcon('close'));
+    close.addEventListener('click', closeDrawer);
+    brand.append(logo, brandText, close);
 
     const nav = document.createElement('nav');
     nav.className = 'sidebar-nav';
@@ -173,6 +175,11 @@ export async function initBuyerPortalShell({ activeNav = 'home', backHref = null
     sidebar.append(brand, nav, footer);
   }
 
+  sidebar?.addEventListener('keydown', event => {
+    if (!sidebar.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closeDrawer();
+    else containTab(event, sidebar);
+  });
   backdrop?.addEventListener('click', closeDrawer);
   const desktopMedia = window.matchMedia?.('(min-width: 1024px)');
   desktopMedia?.addEventListener('change', (event) => {
@@ -197,6 +204,8 @@ export async function initBuyerPortalShell({ activeNav = 'home', backHref = null
     menuBtn.type = 'button';
     menuBtn.className = 'topbar-icon-btn topbar-menu-btn';
     menuBtn.setAttribute('aria-label', t('buyer.nav.menu', {}, 'Menu'));
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-controls', sidebar.id);
     menuBtn.append(svgIcon('menu'));
     menuBtn.addEventListener('click', openDrawer);
     left.append(menuBtn);

@@ -15,7 +15,7 @@
 <body class="farmer-shell" data-portal="farmer" data-page="market-prices" data-locale-namespace="farmer" data-title-key="farmer.market.title" data-auth-required="farmer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="farmer-layout">
-    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <aside class="farmer-sidebar" id="farmer-sidebar" data-i18n-label="farmer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="farmer-main-column">
@@ -55,12 +55,21 @@
               <div class="stat-label" data-i18n="farmer.market.weekly_change">Weekly Change</div>
             </div>
             <div class="stat-card">
+              <div class="stat-value" id="metric-day-change">—</div>
+              <div class="stat-label" data-i18n="market.daily_change">Daily change</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="metric-month-change">—</div>
+              <div class="stat-label" data-i18n="market.monthly_change">Monthly change</div>
+            </div>
+            <div class="stat-card">
               <div class="stat-value" id="metric-avg7">—</div>
               <div class="stat-label" data-i18n="farmer.market.seven_day_avg">7-Day Average</div>
             </div>
           </div>
 
-          <div class="segmented-tabs" role="group" aria-label="Chart Modes">
+          <div class="segmented-tabs" role="group" aria-label="Chart Modes" data-i18n-label="a11y.chart_period">
+            <button type="button" class="tab-btn" data-mode="day" aria-pressed="false" data-i18n="market.day">Day</button>
             <button type="button" class="tab-btn" data-mode="trend" aria-pressed="true" data-i18n="farmer.market.mode_trend">Price Trend</button>
             <button type="button" class="tab-btn" data-mode="weekly" aria-pressed="false" data-i18n="farmer.market.mode_weekly">Weekly</button>
             <button type="button" class="tab-btn" data-mode="monthly" aria-pressed="false" data-i18n="farmer.market.mode_monthly">Monthly</button>
@@ -68,6 +77,10 @@
           </div>
 
           <div class="chart-container" id="chart-container"></div>
+          <div class="chart-legend">
+            <span data-i18n="market.history_line">Recorded price</span>
+            <span class="forecast-key" data-i18n="market.forecast_line">Statistical estimate</span>
+          </div>
 
           <div class="record-meta-grid">
             <div class="meta-item">
@@ -107,7 +120,7 @@
       <aside class="assistant-slot">
         <section class="assistant-panel" data-assistant></section>
       </aside>
-      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+      <nav class="bottom-nav" id="farmer-bottom-nav" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 </body>

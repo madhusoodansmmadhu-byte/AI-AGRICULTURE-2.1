@@ -77,8 +77,7 @@ async function loadRequirements() {
       left.append(img, info);
 
       const badges = document.createElement('div');
-      badges.style.display = 'flex';
-      badges.style.gap = '0.4rem';
+      badges.className = 'badge-row';
       if (req.isMatch) {
         const m = document.createElement('span');
         m.className = 'badge badge-success';

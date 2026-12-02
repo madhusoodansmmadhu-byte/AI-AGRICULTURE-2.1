@@ -324,5 +324,10 @@
   "buyer.notifications.msg_wallet_recharged": "ನಿಮ್ಮ ಖರೀದಿದಾರ ವ್ಯಾಲೆಟ್‌ಗೆ ಡೆಮೊ ಹಣವನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",
   "buyer.notifications.msg_wallet_reserved": "ನಿಮ್ಮ ಬಾಕಿ ತರಕಾರಿ ಬಿಡ್‌ಗಾಗಿ ಡೆಮೊ ವ್ಯಾಲೆಟ್ ಹಣವನ್ನು ಮೀಸಲಿಡಲಾಗಿದೆ.",
   "buyer.notifications.msg_wallet_settled": "ಅಂಗೀಕೃತ ತರಕಾರಿ ಬಿಡ್‌ಗಾಗಿ ಡೆಮೊ ವ್ಯಾಲೆಟ್ ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿದೆ.",
-  "buyer.notifications.msg_wallet_released": "ಮೀಸಲಿಟ್ಟ ಡೆಮೊ ವ್ಯಾಲೆಟ್ ಹಣವನ್ನು ಲಭ್ಯ ಬ್ಯಾಲೆನ್ಸ್‌ಗೆ ಬಿಡುಗಡೆ ಮಾಡಲಾಗಿದೆ."
+  "buyer.notifications.msg_wallet_released": "ಮೀಸಲಿಟ್ಟ ಡೆಮೊ ವ್ಯಾಲೆಟ್ ಹಣವನ್ನು ಲಭ್ಯ ಬ್ಯಾಲೆನ್ಸ್‌ಗೆ ಬಿಡುಗಡೆ ಮಾಡಲಾಗಿದೆ.",
+  "buyer.feature.title": "ಹತ್ತಿರದ ತರಕಾರಿಗಳನ್ನು ಹುಡುಕಿ",
+  "buyer.feature.description": "ತರಕಾರಿ, ಸ್ಥಳ ಅಥವಾ ರೈತರ ಹೆಸರಿನ ಮೂಲಕ ಪಟ್ಟಿಗಳನ್ನು ಹುಡುಕಿ.",
+  "buyer.feature.action": "ಪಟ್ಟಿಗಳನ್ನು ಹುಡುಕಿ",
+  "buyer.feature.categories": "ತರಕಾರಿ ವರ್ಗಗಳು",
+  "nav.back_buyer": "ಖರೀದಿದಾರರ ಪ್ರವೇಶ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
 }

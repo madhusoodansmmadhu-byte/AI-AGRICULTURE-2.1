@@ -1,3 +1,4 @@
+import { gradeLabel } from '/design-system/js/market-labels.js';
 import { Assistant } from '/ai-assistant/assistant.js';
 import { BuyerApi, formatDate, formatINR, localizedApiError, startPortalPolling, t, vegName } from './buyer-api.js';
 import { initBuyerPortalShell } from './portal-shell.js';
@@ -43,7 +44,7 @@ function renderDetails(data) {
   }
 
   document.getElementById('detail-qty').textContent = `${l.availableQuantityKg} kg`;
-  document.getElementById('detail-grade').textContent = l.qualityGrade;
+  document.getElementById('detail-grade').textContent = gradeLabel(l.qualityGrade);
   document.getElementById('detail-location').textContent = l.location;
   document.getElementById('detail-price-range').textContent = `${formatINR(l.minPricePerKg)} – ${formatINR(l.maxPricePerKg)}/kg`;
   document.getElementById('detail-market-ref').textContent = m
@@ -68,7 +69,7 @@ function renderDetails(data) {
       head.className = 'record-header';
       const info = document.createElement('div');
       const strong = document.createElement('strong');
-      strong.textContent = `${item.farmer?.publicName || item.farmerId} (${item.farmerId}) · ${item.qualityGrade}`;
+      strong.textContent = `${item.farmer?.publicName || item.farmerId} (${item.farmerId}) · ${gradeLabel(item.qualityGrade)}`;
       const sub = document.createElement('div');
       sub.className = 'supporting';
       sub.textContent = `${item.availableQuantityKg} kg · ${formatINR(item.minPricePerKg)}–${formatINR(item.maxPricePerKg)}/kg · ${item.location}`;

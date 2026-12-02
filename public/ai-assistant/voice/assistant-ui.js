@@ -59,7 +59,21 @@ export function createAssistantUI(actions) {
       document.querySelector('[data-language]')?.focus();
     }
   });
+  let playbackState = 'idle';
+  let isMuted = false;
+  function renderPlayback() {
+    let key = isMuted ? 'assistant.unmute' : 'assistant.speak';
+    let symbol = isMuted ? 'muted' : 'sound';
+    if (playbackState === 'playing') { key = 'assistant.pause'; symbol = 'pause'; }
+    if (playbackState === 'paused') { key = 'assistant.resume'; symbol = 'sound'; }
+    setLabel(control('speak'), key);
+    control('speak').replaceChildren(icon(symbol));
+  }
   return {
+    playback(state) {
+      playbackState = state;
+      renderPlayback();
+    },
     refresh({ muted, speed }) {
       translatePage(panel);
       const mute = control('mute');
@@ -67,8 +81,8 @@ export function createAssistantUI(actions) {
       const muteLabel = document.createElement('span');
       muteLabel.textContent = message(muteKey).text;
       mute.replaceChildren(icon(muted ? 'sound' : 'muted'), muteLabel);
-      setLabel(control('speak'), muted ? 'assistant.unmute' : 'assistant.speak');
-      control('speak').replaceChildren(icon(muted ? 'muted' : 'sound'));
+      isMuted = muted;
+      renderPlayback();
       setLabel(control('expand'), details.hidden ? 'assistant.expand' : 'assistant.collapse');
       control('language').href = routeWithLanguage(routes.language);
       control('speed').value = String(speed);

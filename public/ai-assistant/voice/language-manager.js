@@ -109,6 +109,10 @@ export function translatePage(root = document) {
       element.lang = result.language;
     }
   }
+  for (const element of root.querySelectorAll('[data-i18n-placeholder]')) {
+    const result = message(element.dataset.i18nPlaceholder);
+    if (result.text) element.placeholder = result.text;
+  }
   for (const element of root.querySelectorAll('[data-i18n-label]')) {
     const label = message(element.dataset.i18nLabel).text;
     if (label) {

@@ -26,6 +26,11 @@
       </header>
       <main id="main-content" class="page-main" tabindex="-1">
         <article class="card auth-card">
+          <div class="auth-progress">
+            <label for="registration-progress" data-i18n="auth.registration_progress">Registration progress</label>
+            <span aria-hidden="true">3 / 5</span>
+            <progress id="registration-progress" value="3" max="5"></progress>
+          </div>
           <div class="auth-header">
             <span class="auth-badge" data-i18n="farmer.face.simulated_badge">Simulated Demo Camera Verification</span>
             <h1 data-i18n="farmer.face.title">Face Verification</h1>

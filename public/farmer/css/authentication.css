@@ -1,51 +1,4 @@
-.auth-card {
-  padding: var(--s5);
-  display: grid;
-  gap: var(--s4);
-}
-
-.auth-header {
-  display: grid;
-  gap: var(--s2);
-  text-align: center;
-  justify-items: center;
-}
-
-.auth-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  padding: var(--s1) var(--s3);
-  border-radius: var(--radius-pill);
-  background: var(--sky);
-  color: var(--navy);
-  font-size: .875rem;
-  font-weight: 700;
-}
-
-.auth-icon-circle {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--light-blue);
-  color: var(--primary);
-}
-
-.auth-icon-circle .icon {
-  width: 1.75rem;
-  height: 1.75rem;
-}
-
-.method-list {
-  display: grid;
-  gap: var(--s3);
-}
-
-.full-width {
-  width: 100%;
-}
+@import url("/design-system/css/auth.css");
 
 .method-choice {
   display: flex;
@@ -78,7 +31,7 @@
   flex: none;
   border-radius: .65rem;
   color: var(--white);
-  background: linear-gradient(140deg, var(--action-top), var(--primary));
+  background: var(--primary);
 }
 
 .method-copy {
@@ -94,39 +47,11 @@
   color: var(--navy);
 }
 
-.auth-form {
-  display: grid;
-  gap: var(--s4);
-}
-
-.auth-actions {
-  display: grid;
-  gap: var(--s3);
-}
-
-.demo-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s3);
-  padding: var(--s3) var(--s4);
-  border-radius: var(--radius-control);
-  background: var(--light-blue);
-  border: 1px solid var(--border);
-  color: var(--navy);
-  font-size: .9375rem;
-}
-
-.demo-notice .icon {
-  flex: none;
-  color: var(--primary);
-  margin-top: .125rem;
-}
-
 .camera-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #0b1f3a;
+  background: var(--camera-surface);
   border-radius: var(--radius-control);
   overflow: hidden;
   border: 2px solid var(--control-border);
@@ -155,7 +80,7 @@
 }
 
 .camera-frame-guides.is-ready {
-  border-color: #22c55e;
+  border-color: var(--color-secondary);
   border-style: solid;
 }
 
@@ -192,15 +117,6 @@
   }
 }
 
-.summary-list {
-  display: grid;
-  gap: var(--s2);
-  padding: var(--s4);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
 .summary-row {
   display: flex;
   justify-content: space-between;
@@ -234,11 +150,6 @@
   border-radius: var(--radius-pill);
   font-size: .875rem;
   font-weight: 700;
-}
-
-.status-pill-success {
-  background: var(--success-bg);
-  color: var(--success);
 }
 
 .status-pill-demo {

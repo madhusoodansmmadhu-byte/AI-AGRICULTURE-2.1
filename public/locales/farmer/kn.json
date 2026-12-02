@@ -354,5 +354,12 @@
   "registration.enter_taluk": "ನಿಮ್ಮ ತಾಲೂಕನ್ನು ನಮೂದಿಸಿ.",
   "registration.enter_village": "ನಿಮ್ಮ ಗ್ರಾಮ ಅಥವಾ ಪಟ್ಟಣವನ್ನು ನಮೂದಿಸಿ.",
   "farmer.notifications.msg_wallet_payment_received": "ನಿಮ್ಮ ತರಕಾರಿ ಮಾರಾಟದ ಡೆಮೊ ವ್ಯಾಲೆಟ್ ಪಾವತಿ ಜಮೆಯಾಗಿದೆ.",
-  "farmer.notifications.msg_wallet_withdrawn": "ಸಿಮ್ಯುಲೇಟೆಡ್ ಡೆಮೊ ವ್ಯಾಲೆಟ್ ಹಿಂಪಡೆಯುವಿಕೆ ಪೂರ್ಣಗೊಂಡಿದೆ."
+  "farmer.notifications.msg_wallet_withdrawn": "ಸಿಮ್ಯುಲೇಟೆಡ್ ಡೆಮೊ ವ್ಯಾಲೆಟ್ ಹಿಂಪಡೆಯುವಿಕೆ ಪೂರ್ಣಗೊಂಡಿದೆ.",
+  "farmer.feature.title": "ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಮಾರಾಟ ಮಾಡಿ",
+  "farmer.feature.description": "ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಮಾರಾಟಕ್ಕೆ ಪ್ರಕಟಿಸಲು ತರಕಾರಿಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಪಟ್ಟಿಯಿಂದ ಆಯ್ಕೆಮಾಡಿ.",
+  "farmer.feature.action": "ಮಾರಾಟ ಪ್ರಾರಂಭಿಸಿ",
+  "farmer.stats.sales_count": "ಪೂರ್ಣಗೊಂಡ ಮಾರಾಟಗಳು",
+  "farmer.stats.settled_earnings": "ಜಮೆಯಾದ ಡೆಮೊ ಗಳಿಕೆ",
+  "farmer.stats.pending": "ಬಾಕಿ ಬಿಡ್‌ಗಳು",
+  "farmer.bids.status_invalidated": "ಲಭ್ಯವಿಲ್ಲ"
 }

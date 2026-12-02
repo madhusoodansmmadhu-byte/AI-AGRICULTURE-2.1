@@ -1,4 +1,4 @@
-import { icon } from '../../design-system/js/components.js';
+import { containTab, icon } from '../../design-system/js/components.js';
 import { currentLanguage, message, nativeName } from '../voice/language-manager.js';
 import { getRegisteredPageContext } from './page-context.js';
 
@@ -175,7 +175,19 @@ export function createConversationUI(handlers) {
   const cancelRecBtn = drawer.querySelector('#ask-ai-cancel-rec-btn');
 
   backdrop.append(drawer);
-  document.body.append(fab, backdrop);
+  const dock = document.createElement('div');
+  dock.className = 'ask-ai-dock';
+  const nav = document.querySelector('nav.bottom-nav');
+  if (nav) {
+    nav.before(dock);
+    dock.append(nav);
+  } else {
+    document.body.append(dock);
+  }
+  dock.append(fab);
+  document.body.append(backdrop);
+  fab.setAttribute('aria-controls', backdrop.id);
+  fab.setAttribute('aria-expanded', 'false');
 
   const drawerTitleEl = drawer.querySelector('#ask-ai-drawer-title');
   const cloudLabelEl = drawer.querySelector('[data-i18n="ai.external_mode"]');
@@ -197,7 +209,9 @@ export function createConversationUI(handlers) {
     if (event.target === backdrop) handlers.close();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !backdrop.hidden) handlers.close();
+    if (backdrop.hidden) return;
+    if (event.key === 'Escape') handlers.close();
+    else containTab(event, drawer);
   });
 
   clearBtn.addEventListener('click', () => handlers.clear());
@@ -218,8 +232,9 @@ export function createConversationUI(handlers) {
   function renderMeta() {
     const ctx = getRegisteredPageContext();
     const lang = currentLanguage();
-    const vegPart = ctx.vegetableId ? ` · ${ctx.vegetableId}` : '';
-    metaEl.textContent = `${ctx.portal} / ${ctx.page}${vegPart} · ${nativeName(lang) || lang}`;
+    const page = message(document.body.dataset.titleKey).text;
+    const role = ctx.portal === 'common' ? '' : message(ctx.portal + '.title').text;
+    metaEl.textContent = [role, page, nativeName(lang)].filter(Boolean).join(' · ');
     fabLabel.textContent = t('ai.ask_ai', 'Ask AI');
     drawerTitleEl.textContent = t('ai.assistant_title', 'AI Agriculture Assistant');
     cloudLabelEl.textContent = t('ai.external_mode', 'Cloud AI (Gemini) when needed');
@@ -287,7 +302,10 @@ export function createConversationUI(handlers) {
         speakBtn.type = 'button';
         speakBtn.className = 'button button-outline ask-ai-btn-compact';
         speakBtn.textContent = t('ai.speak_answer', 'Speak Answer');
-        speakBtn.addEventListener('click', () => handlers.speakAnswer(msg));
+        speakBtn.addEventListener('click', async () => {
+          const result = await handlers.speakAnswer(msg);
+          if (result === 'ended') speakBtn.textContent = t('ai.replay_answer', 'Replay answer');
+        });
 
         footer.append(srcLabel, speakBtn);
         bubble.append(footer);
@@ -318,6 +336,7 @@ export function createConversationUI(handlers) {
     open(messages) {
       lastFocus = document.activeElement;
       backdrop.hidden = false;
+      fab.setAttribute('aria-expanded', 'true');
       renderMeta();
       renderSuggestions();
       renderMessages(messages);
@@ -325,9 +344,8 @@ export function createConversationUI(handlers) {
     },
     close() {
       backdrop.hidden = true;
-      if (lastFocus && typeof lastFocus.focus === 'function') {
-        lastFocus.focus();
-      }
+      fab.setAttribute('aria-expanded', 'false');
+      (lastFocus?.isConnected && lastFocus !== document.body && lastFocus !== document.documentElement ? lastFocus : fab).focus();
     },
     isOpen() {
       return !backdrop.hidden;

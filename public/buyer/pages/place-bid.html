@@ -16,7 +16,7 @@
 <body class="buyer-shell" data-portal="buyer" data-page="place-bid" data-locale-namespace="buyer" data-title-key="buyer.place_bid.title" data-auth-required="buyer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="buyer-layout">
-    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation" data-i18n-label="buyer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="buyer-main-column">
@@ -66,7 +66,7 @@
               <div>
                 <label class="field-label" for="bid-price-input" data-i18n="buyer.place_bid.offer_price_label">Your Offer Price (₹/kg)</label>
                 <div class="stepper-row">
-                  <button type="button" class="stepper-btn" id="price-minus-btn" aria-label="Decrease offer price">−</button>
+                  <button type="button" class="stepper-btn" id="price-minus-btn" aria-label="Decrease offer price" data-i18n-label="a11y.price_decrease">−</button>
                   <input
                     class="field-control stepper-input"
                     id="bid-price-input"
@@ -77,7 +77,7 @@
                     required
                     data-voice-key="buyer.place_bid.enter_price"
                   >
-                  <button type="button" class="stepper-btn" id="price-plus-btn" aria-label="Increase offer price">+</button>
+                  <button type="button" class="stepper-btn" id="price-plus-btn" aria-label="Increase offer price" data-i18n-label="a11y.price_increase">+</button>
                 </div>
                 <p class="field-error" id="bid-price-error" role="alert" hidden></p>
               </div>
@@ -85,7 +85,7 @@
               <div>
                 <label class="field-label" for="bid-qty-input" data-i18n="buyer.place_bid.quantity_label">Required Quantity (kg)</label>
                 <div class="stepper-row">
-                  <button type="button" class="stepper-btn" id="qty-minus-btn" aria-label="Decrease quantity">−</button>
+                  <button type="button" class="stepper-btn" id="qty-minus-btn" aria-label="Decrease quantity" data-i18n-label="a11y.qty_decrease">−</button>
                   <input
                     class="field-control stepper-input"
                     id="bid-qty-input"
@@ -96,7 +96,7 @@
                     required
                     data-voice-key="buyer.place_bid.enter_qty"
                   >
-                  <button type="button" class="stepper-btn" id="qty-plus-btn" aria-label="Increase quantity">+</button>
+                  <button type="button" class="stepper-btn" id="qty-plus-btn" aria-label="Increase quantity" data-i18n-label="a11y.qty_increase">+</button>
                 </div>
                 <p class="field-error" id="bid-qty-error" role="alert" hidden></p>
               </div>
@@ -160,7 +160,7 @@
           <p class="wallet-disclaimer-box" id="rev-bid-reserve-note">—</p>
           <div class="record-actions">
             <button type="button" class="button button-primary" id="confirm-submit-bid-btn" data-i18n="buyer.place_bid.confirm_submit">Submit Bid</button>
-            <button type="button" class="button button-outline" id="cancel-review-bid-btn" data-i18n="buyer.common.cancel">Cancel</button>
+            <button type="button" class="button button-outline" id="cancel-review-bid-btn" data-dialog-close data-i18n="buyer.common.cancel">Cancel</button>
           </div>
         </div>
       </div>
@@ -169,7 +169,7 @@
         <section class="assistant-panel" data-assistant></section>
       </aside>
 
-      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 </body>

@@ -1,3 +1,4 @@
+import { gradeLabel } from '/design-system/js/market-labels.js';
 import { Assistant } from '/ai-assistant/assistant.js';
 import { FarmerApi, formatINR, localizedApiError, t, vegName } from './farmer-api.js';
 import { initFarmerPortalShell, refreshNotificationBadge } from './portal-shell.js';
@@ -62,7 +63,7 @@ function buildReviewMeta(payload) {
   const rows = [
     [t('farmer.create_listing.selected_veg'), vegName(veg)],
     [t('farmer.create_listing.quantity_label'), `${payload.availableQuantityKg} kg`],
-    [t('farmer.create_listing.quality_label'), payload.qualityGrade],
+    [t('farmer.create_listing.quality_label'), gradeLabel(payload.qualityGrade)],
     [t('farmer.create_listing.price_range_label'), `${formatINR(payload.minPricePerKg)} – ${formatINR(payload.maxPricePerKg)}/kg`],
     [t('farmer.create_listing.location_label'), payload.location],
   ];

@@ -1,6 +1,6 @@
 import { Assistant } from '/ai-assistant/assistant.js';
 import { currentLanguage } from '/ai-assistant/voice/language-manager.js';
-import { FarmerApi, formatINR, t, vegName } from './farmer-api.js';
+import { FarmerApi, formatINR, localizedApiError, t, vegName } from './farmer-api.js';
 import { initFarmerPortalShell } from './portal-shell.js';
 
 async function loadDashboard() {
@@ -10,7 +10,10 @@ async function loadDashboard() {
   let summary;
   try {
     summary = await FarmerApi.dashboard();
-  } catch {
+  } catch (error) {
+    const notice = document.getElementById('dashboard-error');
+    notice.textContent = localizedApiError(error.code);
+    notice.hidden = false;
     return;
   }
 
@@ -31,6 +34,17 @@ async function loadDashboard() {
   const tileWalletEl = document.getElementById('tile-farmer-wallet-balance');
   if (tileWalletEl) tileWalletEl.textContent = formatINR(availBal);
 
+  const earnings = summary.walletStats?.settledEarningsRupees;
+  if (earnings != null) document.getElementById('stat-earnings').textContent = formatINR(earnings);
+  // The dashboard summary contains sale value. Transaction history supplies the count.
+  void FarmerApi.listTransactions().then(({ transactions }) => {
+    document.getElementById('stat-completed-sales').textContent = String(transactions.filter(tx => tx.status === 'completed').length);
+  }).catch(error => {
+    const notice = document.getElementById('dashboard-error');
+    notice.textContent = localizedApiError(error.code);
+    notice.hidden = false;
+  });
+
   const weather = summary.weather;
   if (weather) {
     const lang = currentLanguage();
@@ -50,8 +64,6 @@ async function loadDashboard() {
       const row = document.createElement('a');
       row.className = 'market-preview-row';
       row.href = `/farmer/pages/market-prices.html?veg=${encodeURIComponent(item.vegetable.vegetableId)}`;
-      row.style.textDecoration = 'none';
-      row.style.color = 'inherit';
 
       const left = document.createElement('div');
       left.className = 'market-veg-info';
@@ -64,7 +76,7 @@ async function loadDashboard() {
       left.append(img, nameSpan);
 
       const right = document.createElement('div');
-      right.style.textAlign = 'right';
+      right.className = 'market-quote';
       const priceEl = document.createElement('strong');
       priceEl.textContent = `${formatINR(item.latestPricePerKg)}/kg `;
       const changeEl = document.createElement('span');

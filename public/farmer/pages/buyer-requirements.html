@@ -15,7 +15,7 @@
 <body class="farmer-shell" data-portal="farmer" data-page="buyer-requirements" data-locale-namespace="farmer" data-title-key="farmer.requirements.title" data-auth-required="farmer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="farmer-layout">
-    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <aside class="farmer-sidebar" id="farmer-sidebar" data-i18n-label="farmer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="farmer-main-column">
@@ -30,7 +30,7 @@
           <span class="badge badge-demo" data-i18n="farmer.common.demo_label">Demo</span>
         </div>
 
-        <div class="segmented-tabs" role="group" aria-label="Requirement Filters">
+        <div class="segmented-tabs" role="group" aria-label="Requirement Filters" data-i18n-label="a11y.requirement_filters">
           <button type="button" class="tab-btn" data-filter="all" aria-pressed="true" data-i18n="farmer.requirements.tab_all">All Requirements</button>
           <button type="button" class="tab-btn" data-filter="matched" aria-pressed="false" data-i18n="farmer.requirements.tab_matched">Matched for Me</button>
         </div>
@@ -42,7 +42,7 @@
       <aside class="assistant-slot">
         <section class="assistant-panel" data-assistant></section>
       </aside>
-      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+      <nav class="bottom-nav" id="farmer-bottom-nav" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 
@@ -71,7 +71,7 @@
       </div>
       <div class="record-actions">
         <button type="submit" class="button button-primary" id="submit-response-btn" data-i18n="farmer.requirements.submit_response">Submit Offer</button>
-        <button type="button" class="button button-outline" id="close-respond-modal" data-i18n="farmer.my_listings.cancel_btn">Cancel</button>
+        <button type="button" class="button button-outline" id="close-respond-modal" data-dialog-close data-i18n="farmer.my_listings.cancel_btn">Cancel</button>
       </div>
     </form>
   </div>

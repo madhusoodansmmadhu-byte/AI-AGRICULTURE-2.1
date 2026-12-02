@@ -16,12 +16,12 @@ export function renderReceiptModalContent(container, role, receipt) {
   grid.className = 'record-meta-grid';
   const rows = [
     [walletT('wallet.receipt_id', {}, 'Receipt ID'), receipt.receiptId],
-    [walletT('wallet.receipt_type', {}, 'Type'), receipt.receiptType],
+    [walletT('wallet.receipt_type', {}, 'Type'), walletT('wallet.type.' + receipt.receiptType, {}, receipt.receiptType)],
     ...(receipt.transactionId ? [[walletT('wallet.transaction_id', {}, 'Transaction ID'), receipt.transactionId]] : []),
     ...(receipt.walletTransferId ? [[walletT('wallet.transfer_id', {}, 'Transfer ID'), receipt.walletTransferId]] : []),
     ...(receipt.withdrawalId ? [[walletT('wallet.withdrawal_id', {}, 'Withdrawal ID'), receipt.withdrawalId]] : []),
     ...(receipt.walletId ? [[walletT('wallet.wallet_id', {}, 'Wallet ID'), receipt.walletId]] : []),
-    ...(receipt.vegetableName ? [[walletT('wallet.vegetable', {}, 'Vegetable'), receipt.vegetableName]] : []),
+    ...(receipt.vegetableName ? [[walletT('wallet.vegetable', {}, 'Vegetable'), walletT('crop.' + receipt.vegetableId, {}, receipt.vegetableName)]] : []),
     ...(receipt.quantityKg != null ? [[walletT('wallet.quantity', {}, 'Quantity'), `${receipt.quantityKg} kg`]] : []),
     ...(receipt.pricePerKg != null ? [[walletT('wallet.unit_price', {}, 'Price / kg'), `${formatWalletINR(receipt.pricePerKg)}/kg`]] : []),
     [walletT('wallet.settled_amount', {}, 'Amount'), formatWalletINR(receipt.settledAmountRupees)],

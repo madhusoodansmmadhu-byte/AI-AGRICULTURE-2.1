@@ -112,7 +112,7 @@ function renderClassificationResult(result) {
   resultCard.hidden = false;
 
   if (!result.available) {
-    imgEl.src = '/design-system/assets/images/farmer.svg';
+    imgEl.hidden = true;
     nameEl.textContent = t('farmer.scan.model_missing_title', {}, 'Manual Selection Required');
     statusLabel.textContent = t('farmer.scan.model_pending');
     scoreBadge.textContent = t('farmer.scan.local_only_badge', {}, 'No Model');
@@ -124,6 +124,7 @@ function renderClassificationResult(result) {
 
   if (result.confident && result.vegetableId && vegetablesById.has(result.vegetableId)) {
     const veg = vegetablesById.get(result.vegetableId);
+    imgEl.hidden = false;
     imgEl.src = veg.image;
     nameEl.textContent = vegName(veg);
     statusLabel.textContent = t('farmer.scan.local_recognized', {}, 'Locally recognized on device (MediaPipe)');
@@ -138,7 +139,7 @@ function renderClassificationResult(result) {
     });
     void Assistant.speak('recognition.result', { crop: veg.vegetableId });
   } else {
-    imgEl.src = '/design-system/assets/images/farmer.svg';
+    imgEl.hidden = true;
     nameEl.textContent = t('farmer.scan.uncertain_title', {}, 'Uncertain / Other');
     statusLabel.textContent = t('farmer.scan.local_uncertain_label', {}, 'Below confidence threshold or unsupported object');
     scoreBadge.textContent = result.score > 0 ? `${Math.round(result.score * 100)}%` : '—';
@@ -191,7 +192,7 @@ async function captureTransientFrame() {
   statusEl.textContent = t('farmer.scan.captured_hint');
   renderClassificationResult({ available: false, status: recognitionStatus?.status || 'model_missing' });
   void Assistant.speak('farmer.scan.notice');
-  document.getElementById('manual-fallback-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('manual-fallback-section')?.scrollIntoView({ block: 'start' });
 }
 
 async function initScanner() {
@@ -219,7 +220,6 @@ async function initScanner() {
       const link = document.createElement('a');
       link.className = 'veg-card';
       link.href = `/farmer/pages/market-prices.html?veg=${encodeURIComponent(veg.vegetableId)}&from=sell`;
-      link.style.textDecoration = 'none';
       const img = document.createElement('img');
       img.src = veg.image;
       img.alt = '';
@@ -238,7 +238,7 @@ async function initScanner() {
   document.getElementById('rec-retry-btn')?.addEventListener('click', () => void openRearOrDefaultCamera());
   document.getElementById('rec-confirm-btn')?.addEventListener('click', cleanupAllScannerResources);
   document.getElementById('rec-manual-btn')?.addEventListener('click', () => {
-    document.getElementById('manual-fallback-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('manual-fallback-section')?.scrollIntoView({ block: 'start' });
   });
 
   window.addEventListener('pagehide', cleanupAllScannerResources);

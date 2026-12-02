@@ -354,5 +354,12 @@
   "registration.enter_taluk": "Enter your taluk.",
   "registration.enter_village": "Enter your village or town.",
   "farmer.notifications.msg_wallet_payment_received": "Demo wallet payment settled and credited for your vegetable sale.",
-  "farmer.notifications.msg_wallet_withdrawn": "Simulated demo wallet withdrawal completed."
+  "farmer.notifications.msg_wallet_withdrawn": "Simulated demo wallet withdrawal completed.",
+  "farmer.feature.title": "Sell your harvest",
+  "farmer.feature.description": "Scan a vegetable or select it from the list to publish your harvest.",
+  "farmer.feature.action": "Start selling",
+  "farmer.stats.sales_count": "Completed sales",
+  "farmer.stats.settled_earnings": "Settled demo earnings",
+  "farmer.stats.pending": "Pending bids",
+  "farmer.bids.status_invalidated": "Unavailable"
 }

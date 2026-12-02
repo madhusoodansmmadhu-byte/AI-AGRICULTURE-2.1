@@ -15,13 +15,14 @@
 <body class="buyer-shell" data-portal="buyer" data-page="dashboard" data-locale-namespace="buyer" data-title-key="buyer.dashboard.title" data-auth-required="buyer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="buyer-layout">
-    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation" data-i18n-label="buyer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="buyer-main-column">
       <header class="portal-topbar" id="buyer-topbar"></header>
 
       <main id="main-content" class="portal-content" tabindex="-1">
+        <div class="notice notice-error" id="dashboard-error" role="alert" hidden></div>
         <section class="welcome-banner" aria-labelledby="welcome-heading">
           <img class="welcome-avatar" src="/design-system/assets/images/buyer.svg" alt="" width="68" height="68">
           <div class="welcome-meta">
@@ -37,14 +38,57 @@
           </div>
         </section>
 
+        <section class="harvest-feature" aria-labelledby="feature-heading">
+          <div class="feature-copy">
+            <h2 id="feature-heading" data-i18n="buyer.feature.title">Find vegetables near you</h2>
+            <p data-i18n="buyer.feature.description">Browse farmer listings by vegetable, location or farmer name.</p>
+            <form class="market-search-form" action="/buyer/pages/browse-vegetables.html" role="search">
+              <label class="sr-only" for="dashboard-query" data-i18n="buyer.browse.search_label">Search vegetables</label>
+              <input class="field-control" type="search" name="q" id="dashboard-query" data-i18n-placeholder="buyer.browse.search_label" placeholder="Search vegetables">
+              <button class="button button-primary" type="submit" data-i18n="buyer.feature.action">Search listings</button>
+            </form>
+          </div>
+          <div class="feature-art"><img src="/design-system/assets/images/harvest.webp" width="1120" height="747" alt=""></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Account Statistics" data-i18n-label="nav.account_stats">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-pending-bids">—</div>
+            <div class="stat-label" data-i18n="buyer.stats.pending_bids">Pending Bids</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-accepted-bids">—</div>
+            <div class="stat-label" data-i18n="buyer.stats.accepted_bids">Accepted Bids</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-purchase-value">—</div>
+            <div class="stat-label" data-i18n="buyer.stats.purchase_value">Demo Purchase Value</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-wallet-balance">—</div>
+            <div class="stat-label" data-i18n="wallet.available_balance">Available Balance</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-unread-notifs">—</div>
+            <div class="stat-label" data-i18n="buyer.stats.unread_notifications">Unread Alerts</div>
+          </div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="recent-listings-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="recent-listings-heading">
+              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#sprout"></use></svg>
+              <span data-i18n="buyer.dashboard.recent_vegetables">Recently Available Vegetables</span>
+            </h2>
+            <a class="button button-outline" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.dashboard.view_all">View All</a>
+          </div>
+          <nav class="category-links" id="dashboard-categories" aria-label="Vegetable categories" data-i18n-label="buyer.feature.categories"></nav>
+          <div class="listings-grid" id="recent-listings-grid"></div>
+        </section>
+
         <section aria-labelledby="services-heading">
-          <h2 class="sr-only" id="services-heading" data-i18n="buyer.services.title">Buyer Services</h2>
+          <h2 class="services-heading" id="services-heading" data-i18n="buyer.services.title">Buyer Services</h2>
           <div class="services-grid-buyer">
-            <a class="service-tile service-tile-primary" href="/buyer/pages/browse-vegetables.html">
-              <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#cart"></use></svg></span>
-              <span class="service-tile-title" data-i18n="buyer.services.browse_title">Browse Vegetables</span>
-              <span class="service-tile-desc" data-i18n="buyer.services.browse_desc">Explore live farmer produce</span>
-            </a>
             <a class="service-tile" href="/buyer/pages/market-analysis.html">
               <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#chart"></use></svg></span>
               <span class="service-tile-title" data-i18n="buyer.services.market_title">Market Analysis</span>
@@ -68,7 +112,7 @@
             <a class="service-tile" href="/buyer/pages/wallet.html">
               <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#wallet"></use></svg></span>
               <span class="service-tile-title" data-i18n="wallet.my_wallet">My Wallet</span>
-              <span class="service-tile-desc" id="tile-buyer-wallet-balance">₹0</span>
+              <span class="service-tile-desc" id="tile-buyer-wallet-balance">—</span>
             </a>
             <a class="service-tile" href="/buyer/pages/profile.html">
               <span class="service-tile-icon"><svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#user"></use></svg></span>
@@ -77,47 +121,13 @@
             </a>
           </div>
         </section>
-
-        <section class="stats-grid" aria-label="Account Statistics">
-          <div class="stat-card">
-            <div class="stat-value" id="stat-pending-bids">0</div>
-            <div class="stat-label" data-i18n="buyer.stats.pending_bids">Pending Bids</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-accepted-bids">0</div>
-            <div class="stat-label" data-i18n="buyer.stats.accepted_bids">Accepted Bids</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-purchase-value">₹0</div>
-            <div class="stat-label" data-i18n="buyer.stats.purchase_value">Demo Purchase Value</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-wallet-balance">₹0</div>
-            <div class="stat-label" data-i18n="wallet.available_balance">Available Balance</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-unread-notifs">0</div>
-            <div class="stat-label" data-i18n="buyer.stats.unread_notifications">Unread Alerts</div>
-          </div>
-        </section>
-
-        <section class="panel-card" aria-labelledby="recent-listings-heading">
-          <div class="panel-header">
-            <h2 class="panel-title" id="recent-listings-heading">
-              <svg class="icon" aria-hidden="true"><use href="/design-system/assets/icons/symbols.svg#sprout"></use></svg>
-              <span data-i18n="buyer.dashboard.recent_vegetables">Recently Available Vegetables</span>
-            </h2>
-            <a class="button button-outline" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.dashboard.view_all">View All</a>
-          </div>
-          <div class="listings-grid" id="recent-listings-grid"></div>
-        </section>
       </main>
 
       <aside class="assistant-slot">
         <section class="assistant-panel" data-assistant></section>
       </aside>
 
-      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 </body>

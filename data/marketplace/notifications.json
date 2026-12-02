@@ -35,5 +35,29 @@
     "read": false,
     "demo": true,
     "buyerId": "BUY004"
+  },
+  {
+    "notificationId": "NTF-MX665DQL-65E106",
+    "recipientRole": "farmer",
+    "type": "listing_published",
+    "relatedRecordId": "LST-MX665DQC-F10D85",
+    "localizedMessageKey": "farmer.notifications.msg_listing_published",
+    "vegetableId": "carrot",
+    "createdAt": "2026-12-02T13:35:53.037Z",
+    "read": false,
+    "demo": true,
+    "farmerId": "F003"
+  },
+  {
+    "notificationId": "NTF-MX665L2V-19F984",
+    "recipientRole": "farmer",
+    "type": "listing_closed",
+    "relatedRecordId": "LST-MX665DQC-F10D85",
+    "localizedMessageKey": "farmer.notifications.msg_listing_closed",
+    "vegetableId": "carrot",
+    "createdAt": "2026-12-02T13:36:02.551Z",
+    "read": false,
+    "demo": true,
+    "farmerId": "F003"
   }
 ]

@@ -1,3 +1,4 @@
+import { gradeLabel } from '/design-system/js/market-labels.js';
 import { Assistant } from '/ai-assistant/assistant.js';
 import { BuyerApi, formatDate, formatINR, localizedApiError, startPortalPolling, t, vegName } from './buyer-api.js';
 import { initBuyerPortalShell, refreshBuyerNotificationBadge } from './portal-shell.js';
@@ -86,7 +87,7 @@ function renderRequirements(requirements) {
       [t('buyer.requirements.location_label', {}, 'Location'), req.location],
     ];
     if (req.preferredQualityGrade) {
-      fields.push([t('buyer.requirements.grade_label', {}, 'Preferred Quality'), req.preferredQualityGrade]);
+      fields.push([t('buyer.requirements.grade_label', {}, 'Preferred Quality'), gradeLabel(req.preferredQualityGrade)]);
     }
     if (req.requiredDeliveryDate) {
       fields.push([t('buyer.requirements.delivery_date_label', {}, 'Delivery Date'), req.requiredDeliveryDate]);

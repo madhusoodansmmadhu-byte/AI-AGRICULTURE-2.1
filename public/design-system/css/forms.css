@@ -1,11 +1,14 @@
-.field { display: grid; gap: var(--s2); }
-.field-label { font-size: 1rem; font-weight: 650; color: var(--navy); }
+.field { display: grid; align-content: start; gap: var(--s2); min-width: 0; }
+.field-label { display: block; font-size: .9375rem; font-weight: 650; color: var(--text); }
 .field-control {
-  width: 100%; min-width: 0; min-height: var(--touch);
+  width: 100%; min-width: 0; min-height: var(--touch); padding: .65rem .85rem;
   border: 1px solid var(--control-border); border-radius: var(--radius-control);
-  padding: var(--s2) var(--s3); background-color: var(--white); color: var(--text);
+  background: var(--white); color: var(--text); font: inherit; line-height: 1.5;
 }
+.field-control::placeholder { color: var(--muted); opacity: 1; }
+textarea.field-control { min-height: 6rem; resize: vertical; }
 .field-control[aria-invalid="true"] { border-color: var(--danger); }
-.field-error { color: var(--danger); font-size: .875rem; }
+.field-error { color: var(--danger-text); font-size: .875rem; font-weight: 550; }
 .choice-label { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--touch); }
 :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--primary); }
+:is(button, input, select, textarea):disabled { color: var(--color-disabled-text); background: var(--color-disabled-bg); cursor: default; opacity: 1; }

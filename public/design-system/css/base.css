@@ -1,11 +1,12 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { min-inline-size: 0; }
+html { min-inline-size: 0; scroll-padding-block: 1rem 6rem; }
 body {
   margin: 0;
   color: var(--text);
-  background: radial-gradient(ellipse at 50% 0, var(--white), var(--light-blue));
+  background: var(--color-background);
   font-family: var(--font-en);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 h1, h2, h3, p, figure { margin: 0; }
 img { display: block; max-inline-size: 100%; height: auto; }
@@ -13,7 +14,7 @@ button, select, input, textarea { font: inherit; }
 button, select { cursor: pointer; }
 a { color: var(--primary); }
 button { color: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--white); }
 [hidden] { display: none !important; }
 .sr-only {
   position: absolute;
@@ -23,5 +24,5 @@ button { color: inherit; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.skip-link { position: absolute; z-index: 3; top: var(--s2); left: var(--s2); transform: translateY(-200%); }
+.skip-link { position: absolute; z-index: 110; top: var(--s2); left: var(--s2); transform: translateY(-200%); }
 .skip-link:focus { transform: translateY(0); }

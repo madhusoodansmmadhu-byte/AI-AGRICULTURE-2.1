@@ -1,3 +1,4 @@
+import { gradeLabel } from '/design-system/js/market-labels.js';
 import { Assistant } from '/ai-assistant/assistant.js';
 import { WalletApi } from '/common/wallet/wallet-api.js';
 import { BuyerApi, formatINR, localizedApiError, t, vegName } from './buyer-api.js';
@@ -149,7 +150,7 @@ async function initPlaceBid() {
     document.getElementById('bid-veg-name').textContent = vegName(currentListing.vegetable) || currentListing.vegetableId;
     document.getElementById('bid-farmer-info').textContent =
       `${t('buyer.details_page.farmer_label', {}, 'Farmer')}: ${currentListing.farmer?.publicName || currentListing.farmerId} (${currentListing.farmerId}) · ${currentListing.location}`;
-    document.getElementById('bid-grade-badge').textContent = currentListing.qualityGrade;
+    document.getElementById('bid-grade-badge').textContent = gradeLabel(currentListing.qualityGrade);
     document.getElementById('bid-available-qty').textContent = `${currentListing.availableQuantityKg} kg`;
     document.getElementById('bid-price-range').textContent = `${formatINR(currentListing.minPricePerKg)} – ${formatINR(currentListing.maxPricePerKg)}/kg`;
     document.getElementById('bid-market-ref').textContent = market

@@ -1,5 +1,6 @@
+import { listingCard } from './listing-card.js';
 import { Assistant } from '/ai-assistant/assistant.js';
-import { BuyerApi, formatINR, localizedApiError, startPortalPolling, t, vegName } from './buyer-api.js';
+import { BuyerApi, localizedApiError, startPortalPolling, t, vegName } from './buyer-api.js';
 import { initBuyerPortalShell } from './portal-shell.js';
 
 let selectedVeg = 'all';
@@ -74,69 +75,7 @@ function renderListings(listings) {
     return;
   }
 
-  for (const item of listings) {
-    const card = document.createElement('article');
-    card.className = 'record-card';
-
-    const header = document.createElement('div');
-    header.className = 'record-header';
-    const left = document.createElement('div');
-    left.className = 'record-title-wrap';
-    const img = document.createElement('img');
-    img.className = 'veg-thumb-md';
-    img.src = item.vegetable?.image || '/farmer/assets/vegetables/tomato.svg';
-    img.alt = '';
-    const info = document.createElement('div');
-    const title = document.createElement('h2');
-    title.className = 'panel-title';
-    title.textContent = vegName(item.vegetable) || item.vegetableId;
-    const sub = document.createElement('div');
-    sub.className = 'supporting';
-    sub.textContent = `${t('buyer.browse.by_farmer', { name: item.farmer?.publicName || item.farmerId })} (${item.farmerId})`;
-    info.append(title, sub);
-    left.append(img, info);
-
-    const gradeBadge = document.createElement('span');
-    gradeBadge.className = 'badge badge-demo';
-    gradeBadge.textContent = item.qualityGrade;
-    header.append(left, gradeBadge);
-
-    const meta = document.createElement('div');
-    meta.className = 'record-meta-grid';
-    for (const [lbl, val, isPrice] of [
-      [t('buyer.browse.available_qty', {}, 'Available'), `${item.availableQuantityKg} kg`, false],
-      [t('buyer.browse.expected_price', {}, 'Farmer Price'), `${formatINR(item.minPricePerKg)} – ${formatINR(item.maxPricePerKg)}/kg`, true],
-      [t('buyer.browse.location_label', {}, 'Location'), item.location, false],
-    ]) {
-      const m = document.createElement('div');
-      m.className = 'meta-item';
-      const l = document.createElement('span');
-      l.className = 'meta-label';
-      l.textContent = lbl;
-      const v = document.createElement('span');
-      v.className = isPrice ? 'meta-val price-highlight' : 'meta-val';
-      v.textContent = val;
-      m.append(l, v);
-      meta.append(m);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'record-actions';
-
-    const detailsLink = document.createElement('a');
-    detailsLink.className = 'button button-outline';
-    detailsLink.href = `/buyer/pages/vegetable-details.html?listingId=${encodeURIComponent(item.listingId)}`;
-    detailsLink.textContent = t('buyer.browse.view_details', {}, 'View Details');
-
-    const bidLink = document.createElement('a');
-    bidLink.className = 'button button-primary';
-    bidLink.href = `/buyer/pages/place-bid.html?listingId=${encodeURIComponent(item.listingId)}`;
-    bidLink.textContent = t('buyer.browse.place_bid', {}, 'Place Bid');
-
-    actions.append(detailsLink, bidLink);
-    card.append(header, meta, actions);
-    container.append(card);
-  }
+  container.append(...listings.map(listingCard));
 }
 
 async function loadListings() {
@@ -167,6 +106,7 @@ async function initBrowse() {
 
   const searchInput = document.getElementById('market-search');
   if (searchInput) {
+    searchInput.value = params.get('q') || '';
     searchInput.placeholder = t('buyer.browse.search_placeholder', {}, 'Search vegetables, location, farmer...');
   }
 

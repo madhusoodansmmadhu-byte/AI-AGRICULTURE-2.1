@@ -1,3 +1,4 @@
+import { renderReceipt } from '../receipt-view.js';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
@@ -28,14 +29,6 @@ function makeWalletId(role, ownerId) {
 function cleanOperationId(value) {
   if (typeof value !== 'string') return '';
   return value.trim().replace(/[^A-Za-z0-9_.:-]/g, '').slice(0, 72);
-}
-
-function escapeHtml(text) {
-  return String(text ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }
 
 function sanitizeWallet(wallet) {
@@ -1022,49 +1015,7 @@ export class WalletService {
     throw createAppError(404, 'receipt_not_found', 'Payment receipt was not found.');
   }
 
-  renderReceiptHtml(receipt) {
-    const rows = [
-      ['Receipt ID', receipt.receiptId],
-      ['Receipt Type', receipt.receiptType],
-      ...(receipt.transactionId ? [['Shared Transaction ID', receipt.transactionId]] : []),
-      ...(receipt.walletTransferId ? [['Wallet Transfer ID', receipt.walletTransferId]] : []),
-      ...(receipt.withdrawalId ? [['Withdrawal ID', receipt.withdrawalId]] : []),
-      ...(receipt.walletId ? [['Wallet ID', receipt.walletId]] : []),
-      ...(receipt.farmerRef ? [['Farmer Reference', receipt.farmerRef]] : []),
-      ...(receipt.buyerRef ? [['Buyer Reference', receipt.buyerRef]] : []),
-      ...(receipt.vegetableName ? [['Vegetable', receipt.vegetableName]] : []),
-      ...(receipt.quantityKg != null ? [['Quantity', `${receipt.quantityKg} kg`]] : []),
-      ...(receipt.pricePerKg != null ? [['Price per kg', `₹${receipt.pricePerKg}/kg`]] : []),
-      ['Settled Amount', `₹${Number(receipt.settledAmountRupees || 0).toFixed(2)}`],
-      ['Payment Mode', receipt.paymentMode],
-      ['Status', receipt.paymentStatus],
-      ['Timestamp', receipt.timestamp],
-    ];
-    const rowHtml = rows
-      .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
-      .join('');
-
-    return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Demo Payment Receipt ${escapeHtml(receipt.receiptId)}</title>
-<style>
-  body { font-family: system-ui, sans-serif; color: #0B2545; max-width: 680px; margin: 2rem auto; padding: 1.5rem; }
-  .banner { background: #FFF4E5; border: 1.5px solid #D97706; color: #7C2D12; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; margin-bottom: 1.25rem; }
-  h1 { margin: 0 0 0.25rem; color: #092D73; }
-  .brand { color: #16803C; font-weight: 700; margin-bottom: 1rem; }
-  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-  th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #CBD5E1; }
-  th { width: 42%; color: #475569; }
-</style>
-</head>
-<body>
-  <div class="brand">AI Agriculture — Connecting Farmers, Buyers and Technology</div>
-  <h1>Demo Payment Receipt</h1>
-  <div class="banner">${escapeHtml(receipt.demoDisclaimer)}</div>
-  <table>${rowHtml}</table>
-</body>
-</html>`;
+  renderReceiptHtml(receipt, options) {
+    return renderReceipt(receipt, options);
   }
 }

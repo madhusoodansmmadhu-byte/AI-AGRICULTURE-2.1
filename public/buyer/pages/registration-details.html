@@ -26,6 +26,11 @@
       </header>
       <main id="main-content" class="page-main" tabindex="-1">
         <article class="card auth-card">
+          <div class="auth-progress">
+            <label for="registration-progress" data-i18n="auth.registration_progress">Registration progress</label>
+            <span aria-hidden="true">5 / 6</span>
+            <progress id="registration-progress" value="5" max="6"></progress>
+          </div>
           <div class="auth-header">
             <span class="status-pill status-pill-success" data-i18n="buyer.details.verified_badge">Demo OTP Verified</span>
             <h1 data-i18n="buyer.details.title">Complete Location &amp; Review</h1>

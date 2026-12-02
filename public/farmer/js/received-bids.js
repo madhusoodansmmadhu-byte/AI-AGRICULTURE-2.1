@@ -11,7 +11,7 @@ function showFeedback(text, isError = false) {
   el.hidden = false;
 }
 
-function bidStatusBadge(status) {
+function bidStatusBadge({ status, eligible }) {
   const span = document.createElement('span');
   if (status === 'accepted') {
     span.className = 'badge badge-success';
@@ -19,6 +19,9 @@ function bidStatusBadge(status) {
   } else if (status === 'rejected') {
     span.className = 'badge badge-danger';
     span.textContent = t('farmer.bids.status_rejected');
+  } else if (eligible === false) {
+    span.className = 'badge badge-muted';
+    span.textContent = t('farmer.bids.status_invalidated');
   } else {
     span.className = 'badge badge-warning';
     span.textContent = t('farmer.bids.status_pending');
@@ -99,9 +102,7 @@ async function loadBids() {
 
       for (const bid of groupBids) {
         const card = document.createElement('article');
-        card.className = 'record-card';
-        card.style.boxShadow = 'none';
-        card.style.background = 'var(--surface)';
+        card.className = 'record-card record-card-nested';
 
         const rowHead = document.createElement('div');
         rowHead.className = 'record-header';
@@ -109,7 +110,7 @@ async function loadBids() {
         const buyerLabel = document.createElement('strong');
         buyerLabel.textContent = `${t('farmer.bids.buyer')}: ${bid.buyer?.businessName || bid.buyerId}`;
         buyerEl.append(buyerLabel);
-        rowHead.append(buyerEl, bidStatusBadge(bid.status));
+        rowHead.append(buyerEl, bidStatusBadge(bid));
 
         const meta = document.createElement('div');
         meta.className = 'record-meta-grid';

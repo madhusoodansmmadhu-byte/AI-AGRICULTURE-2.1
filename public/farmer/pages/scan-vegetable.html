@@ -15,7 +15,7 @@
 <body class="farmer-shell" data-portal="farmer" data-page="scan-vegetable" data-locale-namespace="farmer" data-title-key="farmer.scan.title" data-auth-required="farmer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="farmer-layout">
-    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <aside class="farmer-sidebar" id="farmer-sidebar" data-i18n-label="farmer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="farmer-main-column">
@@ -41,7 +41,7 @@
             <div class="scanner-reticle" aria-hidden="true"></div>
           </div>
 
-          <p class="supporting text-center" id="scan-status-text" data-i18n="farmer.scan.position_hint">Position vegetable inside the frame</p>
+          <p class="supporting text-center" id="scan-status-text" role="status" data-i18n="farmer.scan.position_hint">Position vegetable inside the frame</p>
 
           <div class="record-actions actions-center">
             <button type="button" class="button button-primary" id="start-camera-btn">
@@ -83,7 +83,7 @@
       <aside class="assistant-slot">
         <section class="assistant-panel" data-assistant></section>
       </aside>
-      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+      <nav class="bottom-nav" id="farmer-bottom-nav" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 </body>

@@ -11,6 +11,8 @@ export const routes = Object.freeze({
   farmerWallet: '/farmer/pages/wallet.html',
   buyer: '/buyer/',
   buyerRegister: '/buyer/pages/register.html',
+  buyerIdentity: '/buyer/pages/aadhaar-verification.html',
+  buyerMobile: '/buyer/pages/mobile-verification.html',
   buyerLogin: '/buyer/pages/login.html',
   buyerDashboard: '/buyer/pages/dashboard.html',
   buyerWallet: '/buyer/pages/wallet.html',

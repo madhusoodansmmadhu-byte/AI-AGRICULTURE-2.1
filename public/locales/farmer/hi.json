@@ -354,5 +354,12 @@
   "registration.enter_taluk": "अपना तालुका दर्ज करें।",
   "registration.enter_village": "अपना गाँव या शहर दर्ज करें।",
   "farmer.notifications.msg_wallet_payment_received": "आपकी सब्ज़ी बिक्री के लिए डेमो वॉलेट भुगतान जमा किया गया।",
-  "farmer.notifications.msg_wallet_withdrawn": "सिम्युलेटेड डेमो वॉलेट निकासी पूरी हुई।"
+  "farmer.notifications.msg_wallet_withdrawn": "सिम्युलेटेड डेमो वॉलेट निकासी पूरी हुई।",
+  "farmer.feature.title": "अपनी उपज बेचें",
+  "farmer.feature.description": "अपनी उपज की बिक्री के लिए सब्ज़ी स्कैन करें या सूची से चुनें।",
+  "farmer.feature.action": "बिक्री शुरू करें",
+  "farmer.stats.sales_count": "पूरी हुई बिक्री",
+  "farmer.stats.settled_earnings": "जमा हुई डेमो कमाई",
+  "farmer.stats.pending": "लंबित बोलियाँ",
+  "farmer.bids.status_invalidated": "अनुपलब्ध"
 }

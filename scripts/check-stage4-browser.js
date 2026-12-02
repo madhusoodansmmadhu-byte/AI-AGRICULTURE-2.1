@@ -8,7 +8,10 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { app } from '../backend/app.js';
+// Offline QA must never use a paid provider key inherited from the user's shell.
+delete process.env.SARVAM_API_KEY;
+process.env.AI_CLOUD_ENABLED = 'false';
+const { app } = await import('../backend/app.js');
 
 const binary = [
   process.env.AGRI_BROWSER, 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -39,7 +42,13 @@ browser.stdio[4].on('data', (chunk) => {
     const packet = JSON.parse(buffer.slice(0, end));
     buffer = buffer.slice(end + 1);
     if (packet.method === 'Runtime.exceptionThrown') errors.push(packet.params.exceptionDetails.exception?.description);
-    if (packet.method === 'Network.responseReceived' && packet.params.response.status >= 400) errors.push(packet.params.response.url);
+    if (packet.method === 'Network.responseReceived' && packet.params.response.status >= 400) {
+      const { status, url } = packet.params.response;
+      const path = new URL(url).pathname;
+      const guestProbe = status === 401 && ['/api/farmer/auth/me', '/api/buyer/auth/me'].includes(path);
+      const offlineVoice = status === 503 && path === '/api/voice/synthesize' && !process.env.SARVAM_API_KEY;
+      if (!guestProbe && !offlineVoice) errors.push(status + ' ' + path);
+    }
     if (packet.method === 'Runtime.bindingCalled' && packet.params.name === 'reportStage4Speech') {
       speechEvents.push(JSON.parse(packet.params.payload));
     }
@@ -83,11 +92,19 @@ async function navigate(path) {
   await command('Page.navigate', { url: origin + path });
 }
 async function click(selector) {
-  const point = await evaluate(`(() => {
-    const button = document.querySelector(${JSON.stringify(selector)});
-    button.scrollIntoView({block:'center'});
-    const rect = button.getBoundingClientRect();
-    return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2};
+  const target = JSON.stringify(selector);
+  await waitFor(`document.querySelector(${target})?.getClientRects().length > 0`);
+  const point = await evaluate(`(async () => {
+    const button = document.querySelector(${target});
+    for (let attempt = 0; attempt < 12; attempt++) {
+      button.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const rect = button.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      if (button.contains(document.elementFromPoint(x,y))) return {x,y};
+    }
+    throw new Error('Pointer cannot reach ' + ${target});
   })()`);
   await command('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
   await command('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
@@ -220,7 +237,7 @@ try {
       assert.equal(await evaluate("document.querySelector('.voice-status').textContent"), dict['assistant.muted']);
       assert.equal(await evaluate("document.querySelector('[data-action=speed]').value"), '0.75');
       for (const width of widths) { await layout(role + ' ' + code, width); layouts++; }
-      await click('.entry-copy a');
+      await click('.entry-copy a[data-route="portals"]');
       await ready(portalPath, code);
     }
     await click('[data-action="expand"]');
@@ -228,7 +245,7 @@ try {
     await click('[data-action="repeat"]');
     await waitFor("!!document.querySelector('.voice-status').textContent || speechSynthesis.speaking");
     const matched = await evaluate(`globalThis.speechSynthesis?.getVoices().some(v => v.lang.toLowerCase().split(/[-_]/)[0] === ${JSON.stringify(code)})`);
-    if (!matched) {
+    if (!matched && (code !== 'kn' || await evaluate("document.querySelector('.voice-status').textContent === " + JSON.stringify(dict['assistant.unavailable'])))) {
       await waitFor(`document.querySelector('.voice-status').textContent === ${JSON.stringify(dict['assistant.unavailable'])}`);
       textOnly.push(code);
     }

@@ -15,7 +15,7 @@
 <body class="buyer-shell" data-portal="buyer" data-page="my-bids" data-locale-namespace="buyer" data-title-key="buyer.bids.title" data-auth-required="buyer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="buyer-layout">
-    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation"></aside>
+    <aside class="buyer-sidebar" id="buyer-sidebar" aria-label="Buyer Portal Navigation" data-i18n-label="buyer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="buyer-main-column">
@@ -30,7 +30,7 @@
           <a class="button button-primary" href="/buyer/pages/browse-vegetables.html" data-i18n="buyer.services.browse_title">Browse Vegetables</a>
         </div>
 
-        <div class="segmented-tabs" role="group" aria-label="Filter bids by status">
+        <div class="segmented-tabs" role="group" aria-label="Filter bids by status" data-i18n-label="a11y.bid_filters">
           <button type="button" class="tab-btn" data-status="all" aria-pressed="true" data-i18n="buyer.bids.tab_all">All</button>
           <button type="button" class="tab-btn" data-status="pending" aria-pressed="false" data-i18n="buyer.bids.tab_pending">Pending</button>
           <button type="button" class="tab-btn" data-status="accepted" aria-pressed="false" data-i18n="buyer.bids.tab_accepted">Accepted</button>
@@ -45,7 +45,7 @@
         <section class="assistant-panel" data-assistant></section>
       </aside>
 
-      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation"></nav>
+      <nav class="bottom-nav" id="buyer-bottom-nav" aria-label="Primary Mobile Navigation" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 </body>

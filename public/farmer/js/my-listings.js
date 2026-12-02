@@ -1,3 +1,4 @@
+import { gradeLabel } from '/design-system/js/market-labels.js';
 import { FarmerApi, formatDate, formatINR, localizedApiError, t, vegName } from './farmer-api.js';
 import { initFarmerPortalShell, refreshNotificationBadge } from './portal-shell.js';
 
@@ -31,7 +32,7 @@ function openViewModal(listing) {
   const grid = document.getElementById('view-modal-grid');
   grid.replaceChildren();
   const rows = [
-    [t('farmer.create_listing.quality_label'), listing.qualityGrade],
+    [t('farmer.create_listing.quality_label'), gradeLabel(listing.qualityGrade)],
     [t('farmer.my_listings.listed_qty'), `${listing.initialQuantityKg} kg`],
     [t('farmer.my_listings.available_qty'), `${listing.availableQuantityKg} kg`],
     [t('farmer.my_listings.sold_qty'), `${listing.soldQuantityKg} kg`],
@@ -111,7 +112,7 @@ async function loadListings() {
       title.textContent = vegName(listing.vegetable) || listing.vegetableId;
       const sub = document.createElement('div');
       sub.className = 'supporting';
-      sub.textContent = `${listing.qualityGrade} · ${listing.listingId}`;
+      sub.textContent = `${gradeLabel(listing.qualityGrade)} · ${listing.listingId}`;
       info.append(title, sub);
       left.append(img, info);
 

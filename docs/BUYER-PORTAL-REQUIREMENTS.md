@@ -11,7 +11,7 @@
 - Six primary service cards: Browse Vegetables, Market Analysis, My Bids, Purchase History, My Requirements, My Profile.
 - Live statistics from stored records: Pending Bids, Accepted Bids, Total Accepted Demo Purchase Value, Unread Alerts.
 - Recently available vegetables section showing actual active farmer listings.
-- Responsive desktop sidebar (`>= 1024px`), mobile drawer (`< 1024px`), and mobile 5-tab bottom navigation (Home, Browse, Bids, History, Profile).
+- Responsive desktop sidebar (`>= 1024px`), mobile drawer (`< 1024px`), and mobile 5-tab bottom navigation (Home, Browse, Bids, Wallet, Profile). Purchase History remains available from the menu and dashboard. Follow [AgriOrganic UI 2.0](UI-DESIGN-SYSTEM.md).
 
 ## B3 — Vegetable Marketplace & Details
 - Shared 7-vegetable catalog (Tomato, Onion, Potato, Green Chilli, Cabbage, Carrot, Garlic).

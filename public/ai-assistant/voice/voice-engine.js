@@ -52,13 +52,19 @@ export const browserSpeechProvider = {
         utterance.onstart = utterance.onend = utterance.onerror = null;
         resolve(result);
       }
-      function cancel() { finish('cancelled'); synthesis.cancel(); }
+      function cancel() { finish('cancelled'); synthesis.cancel(); if (synthesis.paused) synthesis.resume(); }
       function expired() { finish('unavailable'); synthesis.cancel(); }
       signal.addEventListener('abort', cancel, { once: true });
       utterance.onstart = () => {
         clearTimeout(timeout);
         timeout = setTimeout(expired, 90_000);
-        onStart?.();
+        const controls = typeof synthesis.pause === 'function' && typeof synthesis.resume === 'function'
+          ? {
+              pause() { synthesis.pause(); clearTimeout(timeout); },
+              resume() { synthesis.resume(); timeout = setTimeout(expired, 90_000); },
+            }
+          : null;
+        onStart?.(controls);
       };
       utterance.onend = () => finish('ended');
       utterance.onerror = ({ error }) => {

@@ -1,49 +1,24 @@
-.app-layout {
-  min-block-size: 100vh;
-  min-block-size: 100svh;
-  display: grid;
-  place-items: center;
-  padding: clamp(.5rem, 2.4vw, 2rem) var(--s4);
-}
-.app-frame {
-  width: min(100%, var(--container));
-  min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  isolation: isolate;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-frame);
-  background: url("../assets/images/waves.svg") center top / 100% clamp(4rem, 9vw, 7rem) no-repeat,
-              linear-gradient(var(--white), var(--surface));
-  box-shadow: var(--shadow-frame);
-  overflow: clip;
-}
-.frame-narrow { max-inline-size: var(--container-narrow); }
-.brand-header, .page-main, .assistant-slot { padding-inline: var(--gutter); }
-.page-main { width: 100%; margin-inline: auto; }
-.heading-block { text-align: center; margin-block-end: var(--s5); }
-.language-main { max-inline-size: 33.5rem; }
-.language-list { display: grid; gap: var(--s3); }
-.portal-grid { display: grid; gap: var(--s5); }
-.assistant-slot { margin-block-start: var(--s5); padding-bottom: var(--s3); }
-.landscape {
-  height: clamp(3.75rem, 8vw, 6.75rem);
-  position: relative;
-  margin-top: auto;
-  background: var(--light-blue) url("../assets/images/farmland.svg") center 53% / cover no-repeat;
-}
-.landscape::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--s4);
-  background: linear-gradient(var(--surface), transparent);
-}
-.landscape::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("../assets/images/field-edge.svg") center bottom / 100% 32% no-repeat;
-}
-.entry-main { max-inline-size: 39rem; }
+.app-layout { min-height: 100svh; display: grid; align-items: center; justify-items: center; padding: var(--s6) var(--gutter) 5rem; }
+.app-frame { display: flex; flex-direction: column; min-width: 0; width: min(100%, var(--container)); }
+.frame-narrow { max-width: var(--container-narrow); }
+.brand-header { position: relative; }
+.app-frame > .brand-header { padding: 0 0 var(--s5); }
+.brand-lockup { max-width: 100%; }
+.page-main { width: 100%; min-width: 0; margin-inline: auto; }
+.heading-block { margin-bottom: var(--s5); text-align: center; }
+.language-main { display: grid; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-frame); overflow: clip; }
+.language-art { display: flex; flex-direction: column; min-width: 0; background: var(--color-primary-hover); color: var(--white); }
+.language-art > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 60% center; }
+.language-art figcaption { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s5); font-weight: 600; line-height: 1.45; }
+.language-art figcaption .icon { color: var(--color-secondary-background); }
+.language-options { align-self: center; min-width: 0; padding: clamp(1.25rem, 3vw, 2.75rem); }
+.language-options .heading-block { text-align: start; }
+.language-options .page-description { margin-inline: 0; }
+.language-list, .portal-grid { display: grid; gap: var(--s3); }
+.portal-grid { gap: var(--s5); }
+.assistant-slot { margin-top: var(--s5); }
+.entry-main { max-width: 39rem; }
+[data-page="language-selection"] .app-frame { max-width: 72rem; }
+[data-page="language-selection"] .brand-header { align-self: start; }
+[data-page="language-selection"] .native-prompt { justify-content: flex-start; }
+.landscape { height: .4rem; margin: var(--s5) auto 0; width: 7rem; border-radius: var(--radius-pill); background: var(--color-secondary-background); }

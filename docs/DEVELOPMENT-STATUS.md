@@ -2,7 +2,16 @@
 
 AI Agriculture verified progress and verification record.
 
-## Current status
+## Current delivery, AgriOrganic UI 2.0
+
+The authorized UI-1 through UI-10 redesign is complete for all 42 existing pages and the generated demo wallet receipt. This includes 2 common pages, 8 authentication/entry and 12 protected workspace pages for each role. The [implementation record and file manifest](UI-REDESIGN-IMPLEMENTATION.md), [testing record](UI-REDESIGN-TESTING.md) and [batch handover](DEVELOPMENT-HANDOVER.md) are the current references.
+
+- The baseline passed 39/39 tests. The final Node suite passed 42/42. The three-language headless matrix covered 882 distinct layouts with the real registration, marketplace and wallet interfaces.
+- All 77 data files matched the original hashes. The installed dependencies, lockfile, models, original references, security middleware and existing financial rules were preserved.
+- Vegetable inference remains partial pending the trained classifier. The receipt is printable and downloadable HTML. Invoice lists, reports and PDF/CSV generation remain pending. No placeholder routes or export links were introduced.
+- **Next task** is physical-device camera, microphone, speaker and accessibility verification. Record device, locale and outcome separately. Live services were not enabled for the redesign.
+
+## Historical status at the end of Phase 10
 
 - **Current authorized scope:** Stages 1–14F (Farmer Portal), B1–B7 (Buyer Portal & Marketplace Integration), Phase 8 (MediaPipe Vegetable Recognition pipeline & browser runtime), Phase 9 (Context-Aware Multilingual AI Agriculture Assistant), and Phase 10 W1–W9 (Complete Farmer & Buyer Digital Wallet System).
 - **Farmer Portal status:** Preserved and extended (`12` HTML pages including `wallet.html`; `scan-vegetable.html` includes MediaPipe runtime & manual fallback; dashboard includes **My Wallet** & settled wallet earnings/withdrawals).
@@ -32,7 +41,7 @@ AI Agriculture verified progress and verification record.
 5. **Immutable profile & privacy protections:** `PATCH /api/buyer/profile` preserves `buyerId`, `demoAadhaar`, `mobile`, verification flags, and `createdAt`; public marketplace payloads omit private farmer/buyer Aadhaar, mobile, and photograph fields.
 6. **Strict voice routing:** Kannada uses Sarvam AI only (`data/audio-cache/`, allowlisted keys across `buyer`, `farmer`, `common`); English and Hindi use Browser Web Speech API only.
 
-## Automated test results (`npm.cmd test` / `node --test`)
+## Historical Buyer stage regression results
 
 All **27/27** tests pass (`tests/stage4.test.js`, `tests/farmer/stage5.test.js`, `tests/farmer/portal.test.js`, `tests/buyer/portal.test.js`):
 - Buyer B1 auth (`BUY004`–`BUY007`, linked mobile check, simulated OTP, login, duplicate prevention, session isolation).
@@ -41,7 +50,9 @@ All **27/27** tests pass (`tests/stage4.test.js`, `tests/farmer/stage5.test.js`,
 - `CoordinatedStoreGroup` recovery journal restoration test.
 - All 19 Buyer HTML entry/portal paths (`200`, `data-portal="buyer"`, zero inline `style=""`), 3-language `kn`/`en`/`hi` parity, and strict voice routing.
 
-## Manual browser tests still required
+## Manual checks recorded at Phase 10
+
+The current status of these checks appears in [redesign verification](UI-REDESIGN-TESTING.md#remaining-verification).
 
 1. Interactive walkthrough across mobile (`320px`/`375px`), tablet (`768px`), and desktop (`1280px`) viewports for all Buyer & Farmer Portal pages (sidebar, bottom nav, SVG charts, bid steppers, modals, assistant panel).
 2. Live Kannada Sarvam audio playback (`SARVAM_API_KEY` in `.env`) and English/Hindi Web Speech API playback through device speakers, including play/mute/replay/speed controls.

@@ -7,7 +7,6 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { createApp } from '../backend/app.js';
 import { DemoVerificationService } from '../backend/ai/verification/demo-verification.service.js';
 
 const binary = [
@@ -36,6 +35,11 @@ const emptyJson = async (name) => {
   return dest;
 };
 
+// This process serves only disposable test stores on loopback.
+process.env.DEMO_MODE = 'true';
+process.env.AI_CLOUD_ENABLED = 'false';
+delete process.env.SARVAM_API_KEY;
+const { createApp } = await import('../backend/app.js');
 const app = createApp({
   storageOptions: {
     identitiesPath: await copyData('./data/private/demo-identities.json', 'f-ids.json'),
@@ -70,6 +74,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 
 const browser = spawn(binary, [
   '--headless',
+  ...(process.argv[2] === '--organic' ? ['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'] : []),
   '--disable-extensions',
   '--no-first-run',
   '--no-default-browser-check',
@@ -80,6 +85,7 @@ const browser = spawn(binary, [
 
 const calls = new Map();
 const errors = [];
+const registeredRoles = new Set();
 let seq = 0;
 let buf = '';
 let sessionId;
@@ -97,8 +103,14 @@ browser.stdio[4].on('data', (chunk) => {
     if (pkt.method === 'Security.securityStateChanged' && pkt.params.securityState === 'insecure') {
       // localhost http is normal
     }
-    if (pkt.method === 'Network.responseReceived' && pkt.params.response.status >= 400) {
-      errors.push(`HTTP ${pkt.params.response.status}: ${pkt.params.response.url}`);
+    if (pkt.method === 'Network.responseReceived') {
+      const { status, url } = pkt.params.response;
+      const path = new URL(url).pathname;
+      const register = path.match(/^\/api\/(farmer|buyer)\/auth\/register$/);
+      if (register && status === 201) registeredRoles.add(register[1]);
+      const probe = path.match(/^\/api\/(farmer|buyer)\/auth\/me$/);
+      const guestProbe = status === 401 && probe && !registeredRoles.has(probe[1]);
+      if (status >= 400 && !guestProbe) errors.push('HTTP ' + status + ': ' + path);
     }
     const p = calls.get(pkt.id);
     if (p) {
@@ -156,12 +168,29 @@ async function visitAndCheck(path, readyExpr) {
 
 try {
   const { targetInfos } = await cmd('Target.getTargets', {}, undefined);
-  const targetId = targetInfos[0].targetId;
+  const targetId = targetInfos.find(target => target.type === 'page').targetId;
   ({ sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true }, undefined));
   await cmd('Page.enable');
   await cmd('Runtime.enable');
   await cmd('Network.enable');
 
+  if (process.argv[2] === '--organic') {
+    const { checkOrganicLayouts } = await import('./check-organic-layouts.js');
+    await checkOrganicLayouts({ origin, server, cmd, evalJs, waitFor, language: process.argv[3] || 'en' });
+    assert.deepEqual(errors, []);
+  } else {
+    await checkExistingPortals();
+  }
+} finally {
+  const exited = once(browser, 'exit');
+  try { await cmd('Browser.close', {}, undefined); } catch { browser.kill(); }
+  await exited;
+  await new Promise((r) => server.close(r));
+  await rm(tempDir, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
+  await rm(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
+}
+
+async function checkExistingPortals() {
   // 1. Common entry & portal selection + Ask AI
   await visitAndCheck('/', "!!document.querySelector('#ask-ai-fab') && !!document.querySelector('[data-language=\"en\"]')");
   await evalJs("document.querySelector('[data-language=\"en\"]').click()");
@@ -176,7 +205,7 @@ try {
   })()`);
 
   // 3. Farmer Dashboard, Farmer Wallet, Scan Vegetable (missing model fallback), Market Prices + live Ask AI question
-  await visitAndCheck('/farmer/pages/dashboard.html', "!!document.querySelector('#dashboard-assistant-btn') && !!document.querySelector('#stat-wallet-balance')");
+  await visitAndCheck('/farmer/pages/dashboard.html', "document.querySelector('#farmer-id')?.textContent === 'F001'");
   await visitAndCheck('/farmer/pages/wallet.html', "document.querySelector('#wallet-id-badge')?.textContent?.startsWith('WAL-FARMER-')");
   await visitAndCheck('/farmer/pages/scan-vegetable.html', "!!document.querySelector('#recognition-notice') && !document.querySelector('#recognition-notice').textContent.includes('undefined')");
   await visitAndCheck('/farmer/pages/market-prices.html?veg=tomato', "document.querySelector('#metric-current')?.textContent?.includes('₹')");
@@ -196,7 +225,7 @@ try {
     await fetch('/api/buyer/auth/register', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ challengeId: s.challengeId, fullName: 'Arvind', state: 'Karnataka', district: 'Bengaluru', taluk: 'South', village: 'Jayanagar', preferredLanguage: 'en' }) });
   })()`);
 
-  await visitAndCheck('/buyer/pages/dashboard.html', "!!document.querySelector('#ask-ai-fab') && !!document.querySelector('#stat-wallet-balance')");
+  await visitAndCheck('/buyer/pages/dashboard.html', "document.querySelector('#buyer-id')?.textContent === 'BUY004'");
   await visitAndCheck('/buyer/pages/wallet.html', "document.querySelector('#wallet-id-badge')?.textContent?.startsWith('WAL-BUYER-')");
   // Click preset ₹1,000, submit Add Demo Money, confirm modal, verify balance updates to ₹1,000
   await evalJs("document.querySelectorAll('#wallet-presets button')[1].click(); document.querySelector('#wallet-action-form button[type=\"submit\"]').click();");
@@ -212,10 +241,4 @@ try {
 
   assert.deepEqual(errors, [], `Browser errors detected: ${errors.join('; ')}`);
   console.log('HEADLESS_CHROME_E2E_OK pages=8 viewports=375px,1280px askAiVerified=true errors=0');
-} finally {
-  browser.kill();
-  await once(browser, 'exit').catch(() => {});
-  await new Promise((r) => server.close(r));
-  await rm(tempDir, { recursive: true, force: true });
-  await rm(profile, { recursive: true, force: true });
 }

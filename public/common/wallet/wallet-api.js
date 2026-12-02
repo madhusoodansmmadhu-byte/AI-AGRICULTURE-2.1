@@ -1,8 +1,8 @@
-import { message } from '/ai-assistant/voice/language-manager.js';
+import { currentLanguage, message } from '/ai-assistant/voice/language-manager.js';
 
 export function walletT(key, params = {}, fallback = '') {
   const res = message(key, params);
-  if (res?.text && res.key === key && !res.text.startsWith('[')) {
+  if (res?.text) {
     return res.text;
   }
   let text = fallback || key;
@@ -14,14 +14,14 @@ export function walletT(key, params = {}, fallback = '') {
 
 export function formatWalletINR(amount) {
   const num = Number(amount || 0);
-  return `₹${num.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+  return `₹${num.toLocaleString(currentLanguage() + '-IN', { maximumFractionDigits: 2 })}`;
 }
 
 export function formatWalletDate(iso) {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return String(iso);
-  return d.toLocaleString('en-IN', {
+  return d.toLocaleString(currentLanguage() + '-IN', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -85,9 +85,9 @@ export const WalletApi = {
     return requestJson(`/api/${role}/wallet/receipts/${encodeURIComponent(receiptId)}`);
   },
   receiptDownloadUrl(role, receiptId) {
-    return `/api/${role}/wallet/receipts/${encodeURIComponent(receiptId)}?format=html&download=1`;
+    return `/api/${role}/wallet/receipts/${encodeURIComponent(receiptId)}?format=html&download=1&lang=${currentLanguage()}`;
   },
   receiptViewUrl(role, receiptId) {
-    return `/api/${role}/wallet/receipts/${encodeURIComponent(receiptId)}?format=html`;
+    return `/api/${role}/wallet/receipts/${encodeURIComponent(receiptId)}?format=html&lang=${currentLanguage()}`;
   },
 };

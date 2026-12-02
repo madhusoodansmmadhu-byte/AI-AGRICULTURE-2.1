@@ -15,7 +15,7 @@
 <body class="farmer-shell" data-portal="farmer" data-page="my-listings" data-locale-namespace="farmer" data-title-key="farmer.my_listings.title" data-auth-required="farmer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="farmer-layout">
-    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <aside class="farmer-sidebar" id="farmer-sidebar" data-i18n-label="farmer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="farmer-main-column">
@@ -30,7 +30,7 @@
           <a class="button button-primary" href="/farmer/pages/sell-vegetables.html" data-i18n="farmer.my_listings.create_new">Create New Listing</a>
         </div>
 
-        <div class="segmented-tabs" role="group" aria-label="Listing Status Filters">
+        <div class="segmented-tabs" role="group" aria-label="Listing Status Filters" data-i18n-label="a11y.listing_filters">
           <button type="button" class="tab-btn" data-status="all" aria-pressed="true" data-i18n="farmer.my_listings.tab_all">All</button>
           <button type="button" class="tab-btn" data-status="active" aria-pressed="false" data-i18n="farmer.my_listings.tab_active">Active</button>
           <button type="button" class="tab-btn" data-status="sold_out" aria-pressed="false" data-i18n="farmer.my_listings.tab_sold">Sold Out</button>
@@ -44,7 +44,7 @@
       <aside class="assistant-slot">
         <section class="assistant-panel" data-assistant></section>
       </aside>
-      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+      <nav class="bottom-nav" id="farmer-bottom-nav" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 
@@ -54,7 +54,7 @@
       <div class="record-meta-grid" id="view-modal-grid"></div>
       <div class="record-actions">
         <a class="button button-secondary" id="view-modal-bids-link" href="/farmer/pages/received-bids.html" data-i18n="farmer.my_listings.view_bids">View Bids</a>
-        <button type="button" class="button button-outline" id="close-view-modal" data-i18n="farmer.common.close">Close</button>
+        <button type="button" class="button button-outline" id="close-view-modal" data-dialog-close data-i18n="farmer.common.close">Close</button>
       </div>
     </div>
   </div>
@@ -70,9 +70,9 @@
       <div>
         <label class="field-label" for="edit-grade" data-i18n="farmer.create_listing.quality_label">Quality Grade</label>
         <select class="field-control" id="edit-grade">
-          <option value="Grade A">Grade A</option>
-          <option value="Grade B">Grade B</option>
-          <option value="Grade C">Grade C</option>
+          <option value="Grade A" data-i18n="market.grade_a">Grade A</option>
+          <option value="Grade B" data-i18n="market.grade_b">Grade B</option>
+          <option value="Grade C" data-i18n="market.grade_c">Grade C</option>
         </select>
       </div>
       <div class="form-grid-2">
@@ -91,7 +91,7 @@
       </div>
       <div class="record-actions">
         <button type="submit" class="button button-primary" data-i18n="farmer.my_listings.save_btn">Save Changes</button>
-        <button type="button" class="button button-outline" id="close-edit-modal" data-i18n="farmer.my_listings.cancel_btn">Cancel</button>
+        <button type="button" class="button button-outline" id="close-edit-modal" data-dialog-close data-i18n="farmer.my_listings.cancel_btn">Cancel</button>
       </div>
     </form>
   </div>

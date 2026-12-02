@@ -4,7 +4,7 @@ import { pageContext } from '../../ai-assistant/voice/context-manager.js';
 import {
   activateVoice, hasStoredLanguage, loadDictionary, message, translatePage, useLanguage,
 } from '../../ai-assistant/voice/language-manager.js';
-import { renderHeader, renderLanguageChoices } from './components.js';
+import { bindPageDialogs, renderHeader, renderLanguageChoices } from './components.js';
 import { guardPage, preferredLanguage, refreshLinks, routeWithLanguage, routes } from './navigation.js';
 
 let version = 0;
@@ -111,4 +111,5 @@ window.addEventListener('storage', (event) => {
     Assistant.refresh();
   }
 });
+bindPageDialogs();
 void initialize();

@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--color-background); }
+body { max-width: 44rem; margin: 2rem auto; padding: clamp(1rem,5vw,3rem); background: var(--white); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-card); font: 1rem/1.55 var(--font-en); overflow-wrap: anywhere; }
+html:lang(kn) body { font-family: var(--font-kn); }
+html:lang(hi) body { font-family: var(--font-hi); }
+header { padding-bottom: 1rem; border-bottom: 2px solid var(--primary); }
+.brand { color: var(--primary); font-size: 1.15rem; font-weight: 700; }
+h1 { margin: .5rem 0 0; font-size: clamp(1.5rem,4vw,2rem); line-height: 1.4; }
+.disclaimer { margin: 1rem 0; padding: .7rem 1rem; border-inline-start: 3px solid var(--color-accent); background: var(--surface); color: var(--text); font-weight: 600; }
+.disclaimer small { display: block; margin-top: .25rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { vertical-align: top; padding: .55rem .3rem; text-align: start; border-bottom: 1px solid var(--border); }
+th { width: 42%; color: var(--muted); font-weight: 550; }
+.amount th, .amount td { color: var(--primary); font-weight: 700; }
+@media (max-width: 640px) { body { margin: .5rem; } }
+@page { margin: 15mm; }
+@media print {
+  html, body { background: white; }
+  body { color: black; max-width: none; padding: 0; margin: 0; border: 0; }
+  tr, .disclaimer, header { break-inside: avoid; }
+  .disclaimer { background: white; border: 1px solid var(--control-border); }
+}

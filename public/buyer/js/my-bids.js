@@ -12,7 +12,7 @@ function bidStatusBadge(bid) {
     span.className = 'badge badge-danger';
     span.textContent = t('buyer.bids.status_rejected', {}, 'Rejected');
   } else if (!bid.eligible) {
-    span.className = 'badge badge-danger';
+    span.className = 'badge badge-muted';
     span.textContent = t('buyer.bids.status_invalidated', {}, 'Needs Attention / Unavailable');
   } else {
     span.className = 'badge badge-warning';

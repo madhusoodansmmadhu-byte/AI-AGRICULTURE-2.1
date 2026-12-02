@@ -324,5 +324,10 @@
   "buyer.notifications.msg_wallet_recharged": "Simulated demo funds added to your buyer wallet.",
   "buyer.notifications.msg_wallet_reserved": "Demo wallet funds reserved for your pending vegetable bid.",
   "buyer.notifications.msg_wallet_settled": "Demo wallet payment settled for accepted vegetable bid.",
-  "buyer.notifications.msg_wallet_released": "Reserved demo wallet funds released back to available balance."
+  "buyer.notifications.msg_wallet_released": "Reserved demo wallet funds released back to available balance.",
+  "buyer.feature.title": "Find vegetables near you",
+  "buyer.feature.description": "Browse farmer listings by vegetable, location or farmer name.",
+  "buyer.feature.action": "Search listings",
+  "buyer.feature.categories": "Vegetable categories",
+  "nav.back_buyer": "Back to Buyer Portal entry"
 }

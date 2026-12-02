@@ -1,6 +1,6 @@
 # Development roadmap
 
-Review the relevant approved mockup and requirements before each module. Verify the stage and update the status record before proceeding. The approved sequence is below.
+Review the current AgriOrganic UI 2.0 guide, relevant historical mockup and requirements before each module. Verify the stage and update the status record before proceeding. The approved sequence is below.
 
 | Stage | Deliverable | Evidence or state |
 | --- | --- | --- |
@@ -26,5 +26,6 @@ Review the relevant approved mockup and requirements before each module. Verify 
 | Phase 8 | Local AI Vegetable Recognition (`MediaPipe ImageClassifier`) | Partially implemented & automated-tested (`tests/ai/phase8.test.js`): dataset script, Colab training notebook, SHA-256 manifest validator, CSP `'wasm-unsafe-eval'`, lazy browser inference, and manual fallback ready; trained `.tflite` model pending owner dataset + Colab export. |
 | Phase 9 | Context-Aware Multilingual AI Agriculture Assistant | Implemented & automated-tested (`tests/ai/phase9.test.js`): shared `Ask AI` drawer on all 40 pages, deterministic local answers (`kn`/`en`/`hi`), guarded Gemini `gemini-2.5-flash-lite` integration, role/ownership isolation, Kannada Sarvam STT/TTS, and `en`/`hi` Web Speech APIs. |
 | Phase 10 (W1–W9) | Complete Farmer & Buyer Digital Wallet System | Implemented & automated-tested (`39/39` suite total including `tests/wallet/wallet.test.js`): shared integer-paise `WalletService`, unified 10-store `CoordinatedStoreGroup` + recovery journal, zero-balance initialization, My Wallet dashboard cards & pages, Buyer demo recharge, Farmer demo withdrawal, Place Bid reservation, automatic settlement on bid acceptance, rejection/invalidation release, legacy compatibility, downloadable HTML receipts, notifications, read-only Ask AI wallet guidance, and `kn`/`en`/`hi` support. |
+| UI-1–UI-10 | AgriOrganic UI 2.0 | All 42 existing pages and the wallet receipt view. See [implementation](UI-REDESIGN-IMPLEMENTATION.md) and [verification](UI-REDESIGN-TESTING.md). |
 
 Historical approvals come from the supplied project brief. The status document identifies exactly what was available, implemented and tested in this checkout.

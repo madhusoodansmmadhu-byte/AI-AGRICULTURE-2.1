@@ -59,7 +59,10 @@ export function createFarmerWalletController({ wallet }) {
         const farmerId = request.farmerProfile.farmerId;
         const receipt = await wallet.getReceipt('farmer', farmerId, request.params.receiptId);
         if (request.query?.format === 'html') {
-          const html = wallet.renderReceiptHtml(receipt);
+          const html = wallet.renderReceiptHtml(receipt, {
+            language: request.query.lang,
+            download: request.query.download === '1',
+          });
           if (request.query?.download === '1') {
             response.setHeader('Content-Disposition', `attachment; filename="receipt-${receipt.receiptId}.html"`);
           }
@@ -137,7 +140,10 @@ export function createBuyerWalletController({ wallet }) {
         const buyerId = request.buyerProfile.buyerId;
         const receipt = await wallet.getReceipt('buyer', buyerId, request.params.receiptId);
         if (request.query?.format === 'html') {
-          const html = wallet.renderReceiptHtml(receipt);
+          const html = wallet.renderReceiptHtml(receipt, {
+            language: request.query.lang,
+            download: request.query.download === '1',
+          });
           if (request.query?.download === '1') {
             response.setHeader('Content-Disposition', `attachment; filename="receipt-${receipt.receiptId}.html"`);
           }

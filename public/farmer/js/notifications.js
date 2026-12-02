@@ -42,8 +42,7 @@ async function loadNotifications() {
       const card = document.createElement('article');
       card.className = 'record-card';
       if (!item.read) {
-        card.style.borderColor = 'var(--primary)';
-        card.style.background = 'var(--light-blue)';
+        card.classList.add('record-card-unread');
       }
 
       const header = document.createElement('div');

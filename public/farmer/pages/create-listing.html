@@ -15,7 +15,7 @@
 <body class="farmer-shell" data-portal="farmer" data-page="create-listing" data-locale-namespace="farmer" data-title-key="farmer.create_listing.title" data-auth-required="farmer">
   <a class="button button-outline skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
   <div class="farmer-layout">
-    <aside class="farmer-sidebar" id="farmer-sidebar"></aside>
+    <aside class="farmer-sidebar" id="farmer-sidebar" data-i18n-label="farmer.title"></aside>
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 
     <div class="farmer-main-column">
@@ -57,7 +57,7 @@
 
           <div>
             <span class="field-label" data-i18n="farmer.create_listing.quality_label">Quality Grade</span>
-            <div class="segmented-tabs" role="radiogroup" aria-label="Quality Grade" data-voice-key="farmer.create_listing.quality_label">
+            <div class="segmented-tabs" role="radiogroup" aria-label="Quality Grade" data-i18n-label="farmer.create_listing.quality_label" data-voice-key="farmer.create_listing.quality_label">
               <button type="button" class="tab-btn" data-grade="Grade A" aria-pressed="true" data-i18n="farmer.create_listing.grade_a">Grade A (Premium)</button>
               <button type="button" class="tab-btn" data-grade="Grade B" aria-pressed="false" data-i18n="farmer.create_listing.grade_b">Grade B (Standard)</button>
               <button type="button" class="tab-btn" data-grade="Grade C" aria-pressed="false" data-i18n="farmer.create_listing.grade_c">Grade C (Fair)</button>
@@ -107,7 +107,7 @@
       <aside class="assistant-slot">
         <section class="assistant-panel" data-assistant></section>
       </aside>
-      <nav class="bottom-nav" id="farmer-bottom-nav"></nav>
+      <nav class="bottom-nav" id="farmer-bottom-nav" data-i18n-label="nav.mobile"></nav>
     </div>
   </div>
 </body>

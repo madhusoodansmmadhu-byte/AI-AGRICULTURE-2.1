@@ -324,5 +324,10 @@
   "buyer.notifications.msg_wallet_recharged": "आपके खरीदार वॉलेट में सिम्युलेटेड डेमो राशि जोड़ी गई।",
   "buyer.notifications.msg_wallet_reserved": "आपकी लंबित सब्ज़ी बोली के लिए डेमो वॉलेट राशि आरक्षित की गई।",
   "buyer.notifications.msg_wallet_settled": "स्वीकृत सब्ज़ी बोली के लिए डेमो वॉलेट भुगतान पूरा हुआ।",
-  "buyer.notifications.msg_wallet_released": "आरक्षित डेमो वॉलेट राशि उपलब्ध बैलेंस में वापस आ गई।"
+  "buyer.notifications.msg_wallet_released": "आरक्षित डेमो वॉलेट राशि उपलब्ध बैलेंस में वापस आ गई।",
+  "buyer.feature.title": "आस-पास की सब्ज़ियाँ खोजें",
+  "buyer.feature.description": "सब्ज़ी, स्थान या किसान के नाम से बिक्री की सूची खोजें।",
+  "buyer.feature.action": "सूची खोजें",
+  "buyer.feature.categories": "सब्ज़ियों की श्रेणियाँ",
+  "nav.back_buyer": "खरीदार पोर्टल के प्रवेश पृष्ठ पर वापस जाएँ"
 }

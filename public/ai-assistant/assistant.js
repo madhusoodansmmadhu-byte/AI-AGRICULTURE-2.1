@@ -20,7 +20,15 @@ let current;
 let revision = 0;
 let lastMessage = '';
 
-function stop() { revision++; engine.stop(); }
+let guidanceControls;
+let guidancePaused = false;
+function stop() {
+  revision++;
+  engine.stop();
+  guidanceControls = null;
+  guidancePaused = false;
+  panel?.playback('idle');
+}
 
 async function announce(value, { repeat = false, audible = true } = {}) {
   if (!value?.text || !panel) return 'unavailable';
@@ -39,10 +47,16 @@ async function announce(value, { repeat = false, audible = true } = {}) {
   panel.status(prefs.muted ? 'assistant.muted' : '');
   const suppressAuto = Boolean(chatUI?.isOpen() || micRecorder?.isRecording() || browserSpeech?.isListening());
   if (!audible || !prefs.enabled || prefs.muted || suppressAuto) return 'silent';
-  const result = await engine.play(value, prefs.speed, () => {
-    if (revision === version) panel.status('assistant.listening');
+  const result = await engine.play(value, prefs.speed, controls => {
+    if (revision !== version) return;
+    guidanceControls = controls;
+    guidancePaused = false;
+    panel.playback(controls ? 'playing' : 'idle');
+    panel.status('assistant.listening');
   });
   if (revision === version) {
+    guidanceControls = null;
+    panel.playback('idle');
     const status = { blocked: 'assistant.blocked', unavailable: 'assistant.unavailable' };
     panel.status(status[result]);
   }
@@ -230,6 +244,14 @@ function init() {
   if (panel) return;
   panel = createAssistantUI({
     speak() {
+      if (guidanceControls) {
+        if (guidancePaused) guidanceControls.resume();
+        else guidanceControls.pause();
+        guidancePaused = !guidancePaused;
+        panel.playback(guidancePaused ? 'paused' : 'playing');
+        panel.status(guidancePaused ? 'assistant.paused' : 'assistant.listening');
+        return;
+      }
       if (voicePreferences().muted) setMuted(false);
       return replay();
     },
@@ -252,7 +274,7 @@ function init() {
         chatUI?.setBusy(false);
         chatUI?.setStatus('');
       },
-      speakAnswer: (entry) => void speakResponse(entry),
+      speakAnswer: speakResponse,
       startVoiceInput: () => void startVoiceInput(),
       stopVoiceInput: () => void stopVoiceInput(),
       cancelVoiceInput,
